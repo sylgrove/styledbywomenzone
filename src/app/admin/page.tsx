@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
 import type { BlogPost } from "@/lib/blog";
-import AdminOrders from "./AdminOrders";
+import AdminOrders, { type Order as AdminOrder, type Product as AdminProduct } from "./AdminOrders";
 
 export const dynamic = "force-dynamic";
 
@@ -23,8 +23,8 @@ export default async function AdminDashboard() {
     redirect("/admin/login");
   }
 
-  let orders: Record<string, unknown>[] = [];
-  let products: Record<string, unknown>[] = [];
+  let orders: AdminOrder[] = [];
+  let products: AdminProduct[] = [];
 
   // Production keeps the existing privileged order/customer read path.
   // The preview build can still exercise the Blog CMS without copying the
@@ -53,7 +53,7 @@ export default async function AdminDashboard() {
       console.error("Admin orders error:", ordersError.message);
       throw new Error("Unable to load orders.");
     }
-    orders = (orderRows ?? []) as Record<string, unknown>[];
+    orders = (orderRows ?? []) as AdminOrder[];
 
     const { data: productRows, error: productsError } = await adminSupabase
       .from("products")
@@ -64,7 +64,7 @@ export default async function AdminDashboard() {
       console.error("Admin products error:", productsError.message);
       throw new Error("Unable to load products.");
     }
-    products = (productRows ?? []) as Record<string, unknown>[];
+    products = (productRows ?? []) as AdminProduct[];
   } else {
     console.warn("Admin preview: order management is disabled without the server service-role secret.");
     const { data: productRows, error: productsError } = await authClient
@@ -76,7 +76,7 @@ export default async function AdminDashboard() {
       console.error("Admin preview products error:", productsError.message);
       throw new Error("Unable to load products.");
     }
-    products = (productRows ?? []) as Record<string, unknown>[];
+    products = (productRows ?? []) as AdminOrder[];
   }
 
   const { data: blogRows, error: blogError } = await authClient
@@ -91,8 +91,8 @@ export default async function AdminDashboard() {
 
   return (
     <AdminOrders
-      orders={orders as never[]}
-      products={products as never[]}
+      orders={orders}
+      products={products}
       blogPosts={(blogRows ?? []) as BlogPost[]}
     />
   );
