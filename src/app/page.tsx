@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { mapProductRow, type ProductRow } from "@/data/products";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
+  description:
+    "Shop women's clothing, jewellery, accessories, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections from Styled By Womenzone.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://www.styledbywomenzone.com",
+    title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
+    description:
+      "Discover women's clothing, jewellery, beauty favourites and handcrafted finds across four collections.",
+  },
+};
 
 export const dynamic = "force-dynamic";
 
