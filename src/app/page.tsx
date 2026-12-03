@@ -66,9 +66,13 @@ export default async function Home() {
   }
 
   const liveProducts = (data ?? []).map((row) => mapProductRow(row as ProductRow));
-  const featuredProducts = featuredProductIds
+  const curatedProducts = featuredProductIds
     .map((id) => liveProducts.find((product) => product.id === id))
     .filter((product): product is (typeof liveProducts)[number] => Boolean(product));
+  const featuredProducts = curatedProducts.length > 0
+    ? curatedProducts
+    : liveProducts.filter((product) => product.badge?.toLowerCase() === "featured").slice(0, 4);
+  const newArrivals = liveProducts.slice(0, 4);
 
   return (
     <main className="min-h-screen bg-[#fffdfa] text-[#292321]">
@@ -161,6 +165,85 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <section id="shop-by-category" className="bg-[#faf6f1] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center">
+            <p className="text-[10px] tracking-[4px] text-[#a17b72]">FIND YOUR FAVOURITES</p>
+            <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">Shop by category</h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#82766e]">Explore clothing, jewellery, accessories and handcrafted pieces from our four distinctive collections.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+            {[
+              { title: "Women's Clothing", detail: "Kurtis, three pieces & more", href: "/jahans-thread", tint: "bg-[#f2e3e1]" },
+              { title: "Jewellery", detail: "Earrings, necklaces & sets", href: "/womenzone", tint: "bg-[#eae4e3]" },
+              { title: "Accessories & Beauty", detail: "Bags, beauty & everyday finds", href: "/pretty-finds", tint: "bg-[#f6e4e9]" },
+              { title: "Handcrafted Finds", detail: "Artisan and designer pieces", href: "/shyamol", tint: "bg-[#ebe6db]" },
+            ].map((category) => (
+              <Link key={category.title} href={category.href} className={`group flex min-h-36 flex-col justify-between border border-[#e8ddd5] p-5 transition hover:-translate-y-1 hover:shadow-md sm:min-h-44 sm:p-7 ${category.tint}`}>
+                <span className="font-serif text-xl text-[#493638] sm:text-2xl">{category.title}</span>
+                <span className="mt-5 text-[10px] leading-5 tracking-wide text-[#786e68]">{category.detail}<span className="ml-2 text-[#a47777] transition group-hover:ml-3">→</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {featuredProducts.length > 0 && (
+        <section id="featured-products" className="px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[10px] tracking-[4px] text-[#a17b72]">THE WOMENZONE EDIT</p>
+                <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">Featured finds</h2>
+                <p className="mt-3 text-sm leading-7 text-[#82766e]">A considered selection from across our collections.</p>
+              </div>
+              <Link href="#brands" className="text-xs text-[#765d55] underline underline-offset-4">Explore all collections</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+              {featuredProducts.map((product) => (
+                <Link href={`/product/${product.id}`} key={product.id} className="group min-w-0">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
+                    <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54]">FEATURED</span>
+                  </div>
+                  <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
+                  <h3 className="mt-2 font-serif text-base leading-snug text-[#403331] sm:text-lg">{product.name}</h3>
+                  <p className="mt-2 text-sm font-semibold text-[#493638]">৳{product.price.toLocaleString("en-BD")}</p>
+                  <span className="mt-3 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">VIEW DETAILS</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {newArrivals.length > 0 && (
+        <section id="new-arrivals" className="bg-[#faf6f1] px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[10px] tracking-[4px] text-[#a17b72]">JUST ADDED</p>
+                <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">New arrivals</h2>
+                <p className="mt-3 text-sm leading-7 text-[#82766e]">Fresh additions to discover across our brands.</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+              {newArrivals.map((product) => (
+                <Link href={`/product/${product.id}`} key={product.id} className="group min-w-0">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
+                    <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    {product.badge && <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54]">{product.badge}</span>}
+                  </div>
+                  <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
+                  <h3 className="mt-2 font-serif text-base leading-snug text-[#403331] sm:text-lg">{product.name}</h3>
+                  <p className="mt-2 text-sm font-semibold text-[#493638]">৳{product.price.toLocaleString("en-BD")}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="about" className="px-6 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-20">
