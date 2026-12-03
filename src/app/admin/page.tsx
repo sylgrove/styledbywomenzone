@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/server";
+import { createAdminClient } from "@/utils/supabase/admin";
+import type { BlogPost } from "@/lib/blog";
 import AdminOrders from "./AdminOrders";
 
 export const dynamic = "force-dynamic";
@@ -22,19 +23,10 @@ export default async function AdminDashboard() {
     redirect("/admin/login");
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!supabaseUrl || !serviceKey) {
+  const supabase = createAdminClient();
+  if (!supabase) {
     throw new Error("Supabase server configuration is missing.");
   }
-
-  const supabase = createSupabaseClient(supabaseUrl, serviceKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
 
   const { data: orders, error: ordersError } = await supabase
     .from("orders")
@@ -69,5 +61,20 @@ export default async function AdminDashboard() {
     throw new Error("Unable to load products.");
   }
 
-  return <AdminOrders orders={orders ?? []} products={products ?? []} />;
+  const { data: blogPosts, error: blogError } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .order("updated_at", { ascending: false });
+
+  if (blogError) {
+    console.error("Admin blog posts error:", blogError.message);
+  }
+
+  return (
+    <AdminOrders
+      orders={orders ?? []}
+      products={products ?? []}
+      blogPosts={(blogPosts ?? []) as BlogPost[]}
+    />
+  );
 }
