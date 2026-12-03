@@ -121,7 +121,7 @@ export default function ShyamolStorefront({ initialProducts }: { initialProducts
                 {products.map((product) => (
                   <article key={product.id} className="group min-w-0">
                     <Link href={`/product/${product.id}`} className="relative block aspect-[4/5] overflow-hidden bg-[#e9e0d3]">
-                      <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                      <Image src={product.image} alt={`${product.name} – ${product.category} from Shyamol`} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                       {product.badge && <span className="absolute left-2 top-2 bg-white/95 px-3 py-2 text-[8px] tracking-wide text-[#725a54]">{product.badge}</span>}
                       {!product.available && <span className="absolute bottom-2 left-2 bg-black/75 px-3 py-2 text-[8px] tracking-[1.5px] text-white">OUT OF STOCK</span>}
                     </Link>
