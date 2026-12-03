@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { blogArticles } from "@/data/blog";
 import { createClient } from "@/utils/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -14,11 +13,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/pretty-finds",
     "/shyamol",
     "/blog",
-    ...blogArticles.map((article) => `/blog/${article.slug}`),
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: siteUrl + route,
     lastModified: new Date(),
     changeFrequency: route === "" ? "daily" : "weekly",
     priority: route === "" ? 1 : route === "/blog" ? 0.8 : 0.7,
@@ -26,25 +24,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("products")
-      .select("id, updated_at")
-      .eq("is_published", true);
+    const [productsResult, postsResult] = await Promise.all([
+      supabase
+        .from("products")
+        .select("id, updated_at")
+        .eq("is_published", true),
+      supabase
+        .from("blog_posts")
+        .select("slug, updated_at, published_at")
+        .eq("is_published", true),
+    ]);
 
-    if (error) {
-      console.error("Sitemap product URLs could not be loaded:", error.message);
+    if (productsResult.error) {
+      console.error("Sitemap product URLs could not be loaded:", productsResult.error.message);
     } else {
-      for (const product of data ?? []) {
+      for (const product of productsResult.data ?? []) {
         entries.push({
-          url: `${siteUrl}/product/${encodeURIComponent(product.id)}`,
+          url: siteUrl + "/product/" + encodeURIComponent(product.id),
           lastModified: product.updated_at ? new Date(product.updated_at) : new Date(),
           changeFrequency: "weekly",
           priority: 0.6,
         });
       }
     }
+
+    if (postsResult.error) {
+      console.error("Sitemap blog URLs could not be loaded:", postsResult.error.message);
+    } else {
+      for (const post of postsResult.data ?? []) {
+        entries.push({
+          url: siteUrl + "/blog/" + post.slug,
+          lastModified: post.updated_at ? new Date(post.updated_at) : new Date(post.published_at ?? new Date()),
+          changeFrequency: "monthly",
+          priority: 0.7,
+        });
+      }
+    }
   } catch (error) {
-    console.error("Sitemap could not connect to the product catalogue:", error);
+    console.error("Sitemap could not connect to the published catalogue:", error);
   }
 
   return entries;

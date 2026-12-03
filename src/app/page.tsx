@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { mapProductRow, type ProductRow } from "@/data/products";
-import { blogArticles } from "@/data/blog";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -87,12 +86,6 @@ const frequentlyAskedQuestions = [
   },
 ];
 
-const homepageJournalArticles = [
-  "eid-outfit-ideas-bangladesh",
-  "sylhet-wedding-guest-outfit-guide",
-  "choose-three-piece-online-bangladesh",
-].flatMap((slug) => blogArticles.filter((article) => article.slug === slug));
-
 export default async function Home() {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -105,6 +98,19 @@ export default async function Home() {
   if (error) {
     console.error("Homepage products could not be loaded:", error.message);
   }
+
+  const { data: journalPosts, error: journalError } = await supabase
+    .from("blog_posts")
+    .select("id,slug,title,excerpt,category,cover_image,published_at")
+    .eq("is_published", true)
+    .order("published_at", { ascending: false })
+    .limit(3);
+
+  if (journalError) {
+    console.error("Homepage Journal posts could not be loaded:", journalError.message);
+  }
+
+  const homepageJournalArticles = journalPosts ?? [];
 
   const liveProducts = (data ?? []).map((row) => mapProductRow(row as ProductRow));
   const badgeFeaturedProducts = liveProducts.filter(
@@ -344,7 +350,7 @@ export default async function Home() {
             {homepageJournalArticles.map((article) => (
               <Link href={`/blog/${article.slug}`} key={article.slug} className="group bg-white">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#eee7e2]">
-                  <Image src={article.image} alt={article.title} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <Image src={article.cover_image} alt={article.title} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="p-5 sm:p-6">
                   <p className="text-[9px] tracking-[2px] text-[#9b7770]">{article.category}</p>

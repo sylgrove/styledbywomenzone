@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
+import BlogManager from "@/components/admin/blog-manager";
+import type { BlogPost } from "@/lib/blog";
 
-type Product = {
+export type Product = {
   id: string;
   brand: "jahans-thread" | "womenzone" | "pretty-finds" | "shyamol";
   name: string;
@@ -21,7 +23,7 @@ type Product = {
   is_published: boolean;
 };
 
-type Order = {
+export type Order = {
   id: string;
   order_number: string;
   full_address: string;
@@ -53,6 +55,7 @@ type Order = {
 type Props = {
   orders: Order[];
   products: Product[];
+  blogPosts: BlogPost[];
 };
 
 const BRANDS = [
@@ -95,6 +98,7 @@ function createProductId(brand: Product["brand"], name: string) {
 export default function AdminOrders({
   orders: initialOrders,
   products: initialProducts,
+  blogPosts,
 }: Props) {
   const router = useRouter();
   const supabase = createClient();
@@ -102,7 +106,7 @@ export default function AdminOrders({
   const [orders, setOrders] = useState(initialOrders);
   const [products, setProducts] = useState(initialProducts);
 
-  const [activeTab, setActiveTab] = useState<"orders" | "products">("orders");
+  const [activeTab, setActiveTab] = useState<"orders" | "products" | "blog">("orders");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const [form, setForm] = useState(emptyForm);
@@ -457,6 +461,17 @@ export default function AdminOrders({
           >
             Products ({products.length})
           </button>
+
+          <button
+            onClick={() => setActiveTab("blog")}
+            className={`border-b-2 px-4 py-3 text-sm font-medium ${
+              activeTab === "blog"
+                ? "border-[#927b61] text-[#765d43]"
+                : "border-transparent text-gray-500"
+            }`}
+          >
+            Blog
+          </button>
         </div>
 
         {/* MESSAGE */}
@@ -688,6 +703,8 @@ export default function AdminOrders({
             )}
           </section>
         )}
+
+        {activeTab === "blog" && <BlogManager initialPosts={blogPosts} />}
 
         {/* ADD / EDIT PRODUCT MODAL */}
 

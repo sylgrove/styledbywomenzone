@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/utils/supabase/admin";
 import { createClient } from "@/utils/supabase/server";
-import AdminOrders from "./AdminOrders";
+import type { BlogPost } from "@/lib/blog";
+import AdminOrders, { type Order as AdminOrder, type Product as AdminProduct } from "./AdminOrders";
 
 export const dynamic = "force-dynamic";
 
@@ -12,62 +13,87 @@ export default async function AdminDashboard() {
     data: { user },
   } = await authClient.auth.getUser();
 
-  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 
   if (
     !user ||
     !adminEmail ||
-    user.email?.toLowerCase() !== adminEmail.toLowerCase()
+    user.email?.trim().toLowerCase() !== adminEmail
   ) {
     redirect("/admin/login");
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  let orders: AdminOrder[] = [];
+  let products: AdminProduct[] = [];
 
-  if (!supabaseUrl || !serviceKey) {
-    throw new Error("Supabase server configuration is missing.");
+  // Production keeps the existing privileged order/customer read path.
+  // The preview build can still exercise the Blog CMS without copying the
+  // service-role secret into preview. Product rows are readable to the admin
+  // through the existing admin RLS policy; private order tables stay hidden.
+  const adminSupabase = createAdminClient();
+
+  if (adminSupabase) {
+    const { data: orderRows, error: ordersError } = await adminSupabase
+      .from("orders")
+      .select(`
+        *,
+        customers (full_name, phone, email),
+        order_items (
+          product_name,
+          brand,
+          selected_option,
+          quantity,
+          unit_price,
+          line_total
+        )
+      `)
+      .order("created_at", { ascending: false });
+
+    if (ordersError) {
+      console.error("Admin orders error:", ordersError.message);
+      throw new Error("Unable to load orders.");
+    }
+    orders = (orderRows ?? []) as AdminOrder[];
+
+    const { data: productRows, error: productsError } = await adminSupabase
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (productsError) {
+      console.error("Admin products error:", productsError.message);
+      throw new Error("Unable to load products.");
+    }
+    products = (productRows ?? []) as AdminProduct[];
+  } else {
+    console.warn("Admin preview: order management is disabled without the server service-role secret.");
+    const { data: productRows, error: productsError } = await authClient
+      .from("products")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (productsError) {
+      console.error("Admin preview products error:", productsError.message);
+      throw new Error("Unable to load products.");
+    }
+    products = (productRows ?? []) as AdminProduct[];
   }
 
-  const supabase = createSupabaseClient(supabaseUrl, serviceKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-  });
-
-  const { data: orders, error: ordersError } = await supabase
-    .from("orders")
-    .select(
-      `
-      *,
-      customers (full_name, phone, email),
-      order_items (
-        product_name,
-        brand,
-        selected_option,
-        quantity,
-        unit_price,
-        line_total
-      )
-    `,
-    )
-    .order("created_at", { ascending: false });
-
-  if (ordersError) {
-    console.error("Admin orders error:", ordersError.message);
-    throw new Error("Unable to load orders.");
-  }
-
-  const { data: products, error: productsError } = await supabase
-    .from("products")
+  const { data: blogRows, error: blogError } = await authClient
+    .from("blog_posts")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("updated_at", { ascending: false });
 
-  if (productsError) {
-    console.error("Admin products error:", productsError.message);
-    throw new Error("Unable to load products.");
+  if (blogError) {
+    console.error("Admin blog posts error:", blogError.message);
+    throw new Error("Unable to load blog posts.");
   }
 
-  return <AdminOrders orders={orders ?? []} products={products ?? []} />;
+  return (
+    <AdminOrders
+      orders={orders}
+      products={products}
+      blogPosts={(blogRows ?? []) as BlogPost[]}
+    />
+  );
 }
