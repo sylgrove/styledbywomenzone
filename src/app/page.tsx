@@ -61,6 +61,13 @@ const brands = [
   },
 ];
 
+const productBrandNames = {
+  "jahans-thread": "Jahan's Thread",
+  womenzone: "WomenZone",
+  "pretty-finds": "Pretty Finds",
+  shyamol: "Shyamol",
+} as const;
+
 const featuredProductIds = [
   "jahans-black-three-piece",
   "womenzone-cuff-bracelets",
@@ -221,7 +228,7 @@ export default async function Home() {
               <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-[#f2eae4] shadow-[0_18px_50px_rgba(69,48,42,0.10)]">
                 <Image
                   src={liveProducts[0].image}
-                  alt={liveProducts[0].name}
+                  alt={`${liveProducts[0].name} – ${liveProducts[0].category} from ${productBrandNames[liveProducts[0].brand]}`}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 42vw"
@@ -287,7 +294,7 @@ export default async function Home() {
               {featuredProducts.map((product) => (
                 <Link href={`/product/${product.id}`} key={product.id} className="group min-w-0">
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
-                    <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    <Image src={product.image} alt={`${product.name} – ${product.category} from ${productBrandNames[product.brand]}`} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54]">FEATURED</span>
                   </div>
                   <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
