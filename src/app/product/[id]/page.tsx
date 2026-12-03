@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: "summary_large_image",
       title: product.name,
-      description,
+      description: metaDescription,
       images: [imageUrl],
     },
   };
