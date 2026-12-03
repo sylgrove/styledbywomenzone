@@ -23,7 +23,7 @@ export const blogArticles: BlogArticle[] = [
     category: "CLOTHING & STYLE",
     image: "/products/jahans-thread/black-three-piece.png",
     publishedAt: "2026-12-04",
-    readingTime: "4 min read",
+    readingTime: "2 min read",
     sections: [
       {
         heading: "Start with the occasion",
@@ -66,7 +66,7 @@ export const blogArticles: BlogArticle[] = [
     category: "JEWELLERY CARE",
     image: "/products/womenzone/cuff-bracelets.png",
     publishedAt: "2026-12-04",
-    readingTime: "4 min read",
+    readingTime: "2 min read",
     sections: [
       {
         heading: "Put jewellery on after getting ready",
@@ -111,7 +111,7 @@ export const blogArticles: BlogArticle[] = [
     category: "STYLING GUIDE",
     image: "/products/womenzone/green-stone-ring.png",
     publishedAt: "2026-12-04",
-    readingTime: "4 min read",
+    readingTime: "2 min read",
     sections: [
       {
         heading: "Consider the neckline first",
