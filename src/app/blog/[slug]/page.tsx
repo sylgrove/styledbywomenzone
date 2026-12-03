@@ -121,14 +121,16 @@ export default async function BlogArticlePage({ params }: PageProps) {
       name: "Styled By Womenzone",
       url: "https://www.styledbywomenzone.com",
     },
-    mainEntityOfPage: articleUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    inLanguage: "en-BD",
+    articleSection: article.category,
   };
 
   return (
     <main className="min-h-screen bg-[#fffdfa] text-[#292321]">
       <SiteHeader />
       <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-        <Link href="/blog" className="text-xs text-[#765d55] underline underline-offset-4">← Back to Style Journal</Link>
+        <nav aria-label="Breadcrumb" className="text-xs text-[#765d55]"><Link href="/" className="underline underline-offset-4">Home</Link><span className="mx-2">/</span><Link href="/blog" className="underline underline-offset-4">Style Journal</Link><span className="mx-2">/</span><span aria-current="page" className="text-[#9b858e]">{article.title}</span></nav>
         <header className="mt-9">
           <p className="text-[10px] tracking-[3px] text-[#9b7770]">
             {article.category} <span className="mx-2 text-[#c7b5a7]">·</span> {article.reading_minutes} min read
