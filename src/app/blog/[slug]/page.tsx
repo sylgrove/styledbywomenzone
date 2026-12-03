@@ -46,7 +46,6 @@ export default async function BlogArticlePage({ params }: PageProps) {
     "online-fashion-shopping-sylhet",
   ]);
   const shopHref = clothingGuideSlugs.has(article.slug) ? "/jahans-thread" : "/womenzone";
-  const shopName = clothingGuideSlugs.has(article.slug) ? "Jahan's Thread" : "WomenZone";
   const shopDescription = clothingGuideSlugs.has(article.slug)
     ? "Explore clothing and everyday styles from Jahan's Thread."
     : "Explore jewellery and finishing touches from WomenZone.";
