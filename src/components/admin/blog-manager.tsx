@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from "react";
+import { useCallback, useMemo, useState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { BlogContentBlock, BlogPost } from "@/lib/blog";
 
@@ -55,11 +55,11 @@ async function uploadImage(file: File, folder: string) {
   return result.url as string;
 }
 
-export default function BlogManager() {
+export default function BlogManager({ initialPosts }: { initialPosts: BlogPost[] }) {
   const router = useRouter();
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [editor, setEditor] = useState<EditorPost | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
@@ -82,10 +82,6 @@ export default function BlogManager() {
       setLoading(false);
     }
   }, []);
-
-  useEffect(() => {
-    void loadPosts();
-  }, [loadPosts]);
 
   const filteredPosts = useMemo(() => {
     const term = search.trim().toLowerCase();
