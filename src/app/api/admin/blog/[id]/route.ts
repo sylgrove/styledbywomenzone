@@ -4,6 +4,7 @@ import {
   calculateReadingMinutes,
   type BlogContentBlock,
 } from "@/lib/blog";
+import { cleanupUnusedBlogImageUrls, collectBlogImageUrls } from "@/lib/blog-media";
 
 export const runtime = "nodejs";
 
@@ -81,7 +82,7 @@ export async function PATCH(request: Request, context: Context) {
 
     const { data: existing, error: existingError } = await admin.supabase
       .from("blog_posts")
-      .select("published_at")
+      .select("id,cover_image,content_blocks,published_at")
       .eq("id", id)
       .maybeSingle();
 
@@ -121,6 +122,14 @@ export async function PATCH(request: Request, context: Context) {
       return NextResponse.json({ error: message }, { status: error.code === "23505" ? 409 : 500 });
     }
 
+    const oldUrls = collectBlogImageUrls(existing.cover_image, existing.content_blocks as BlogContentBlock[]);
+    const newUrls = new Set(collectBlogImageUrls(data.cover_image, data.content_blocks as BlogContentBlock[]));
+    await cleanupUnusedBlogImageUrls(
+      admin.supabase,
+      oldUrls.filter((url) => !newUrls.has(url)),
+      id,
+    );
+
     return NextResponse.json({ post: data });
   } catch (error) {
     console.error("Admin blog update request failed:", error);
@@ -139,11 +148,26 @@ export async function DELETE(_request: Request, context: Context) {
     return NextResponse.json({ error: "Invalid article ID." }, { status: 400 });
   }
 
+  const { data: existing, error: readError } = await admin.supabase
+    .from("blog_posts")
+    .select("id,cover_image,content_blocks")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (readError || !existing) {
+    return NextResponse.json({ error: "Article not found." }, { status: 404 });
+  }
+
   const { error } = await admin.supabase.from("blog_posts").delete().eq("id", id);
   if (error) {
     console.error("Admin blog delete failed:", error.message);
     return NextResponse.json({ error: "Unable to delete the article." }, { status: 500 });
   }
+
+  await cleanupUnusedBlogImageUrls(
+    admin.supabase,
+    collectBlogImageUrls(existing.cover_image, existing.content_blocks as BlogContentBlock[]),
+  );
 
   return NextResponse.json({ success: true });
 }
