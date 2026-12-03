@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
+import BlogManager from "@/components/admin/blog-manager";
 
 type Product = {
   id: string;
@@ -102,7 +103,7 @@ export default function AdminOrders({
   const [orders, setOrders] = useState(initialOrders);
   const [products, setProducts] = useState(initialProducts);
 
-  const [activeTab, setActiveTab] = useState<"orders" | "products">("orders");
+  const [activeTab, setActiveTab] = useState<"orders" | "products" | "blog">("orders");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   const [form, setForm] = useState(emptyForm);
@@ -457,6 +458,17 @@ export default function AdminOrders({
           >
             Products ({products.length})
           </button>
+
+          <button
+            onClick={() => setActiveTab("blog")}
+            className={`border-b-2 px-4 py-3 text-sm font-medium ${
+              activeTab === "blog"
+                ? "border-[#927b61] text-[#765d43]"
+                : "border-transparent text-gray-500"
+            }`}
+          >
+            Blog
+          </button>
         </div>
 
         {/* MESSAGE */}
@@ -688,6 +700,8 @@ export default function AdminOrders({
             )}
           </section>
         )}
+
+        {activeTab === "blog" && <BlogManager />}
 
         {/* ADD / EDIT PRODUCT MODAL */}
 
