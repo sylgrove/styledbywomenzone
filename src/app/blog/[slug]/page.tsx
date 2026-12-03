@@ -71,7 +71,6 @@ function ArticleBlock({ block }: { block: BlogContentBlock }) {
         alt={block.alt}
         width={1200}
         height={800}
-        unoptimized
         className="h-auto w-full object-contain"
       />
       {block.caption && (
@@ -149,8 +148,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             alt={article.title}
             fill
             priority
-            unoptimized
-            sizes="(max-width: 896px) 100vw, 896px"
+                sizes="(max-width: 896px) 100vw, 896px"
             className="object-cover"
           />
         </div>
