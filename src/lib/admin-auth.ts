@@ -1,14 +1,13 @@
 import "server-only";
 
 import { createClient } from "@/utils/supabase/server";
-import { createAdminClient } from "@/utils/supabase/admin";
 
 export async function getAdminContext() {
-  const authClient = await createClient();
+  const supabase = await createClient();
   const {
     data: { user },
     error,
-  } = await authClient.auth.getUser();
+  } = await supabase.auth.getUser();
 
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   if (
@@ -20,10 +19,7 @@ export async function getAdminContext() {
     return null;
   }
 
-  const supabase = createAdminClient();
-  if (!supabase) {
-    throw new Error("Admin database configuration is missing.");
-  }
-
+  // Keep CMS CRUD and uploads on the signed-in admin session so database
+  // and Storage RLS policies remain the source of authorization.
   return { user, supabase };
 }
