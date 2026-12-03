@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -76,6 +77,20 @@ const emptyForm = {
   available: true,
   is_published: true,
 };
+
+function createUniqueToken() {
+  return globalThis.crypto.randomUUID();
+}
+
+function createProductId(brand: Product["brand"], name: string) {
+  const slug = name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "product";
+
+  return `${brand}-${slug}-${createUniqueToken()}`;
+}
 
 export default function AdminOrders({
   orders: initialOrders,
@@ -206,9 +221,7 @@ export default function AdminOrders({
       if (imageFile) {
         const extension = imageFile.name.split(".").pop() || "jpg";
 
-        const fileName = `${Date.now()}-${Math.random()
-          .toString(36)
-          .slice(2)}.${extension}`;
+        const fileName = `${createUniqueToken()}.${extension}`;
 
         const filePath = `${form.brand}/${fileName}`;
 
@@ -234,13 +247,7 @@ export default function AdminOrders({
         throw new Error("Please provide a product image.");
       }
 
-      const productId =
-        form.id ||
-        `${form.brand}-${form.name
-          .toLowerCase()
-          .trim()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "")}-${Date.now()}`;
+      const productId = form.id || createProductId(form.brand, form.name);
 
       const productData = {
         id: productId,
@@ -604,9 +611,11 @@ export default function AdminOrders({
                       <tr key={product.id} className="border-t border-gray-100">
                         <td className="p-4">
                           <div className="flex items-center gap-3">
-                            <img
+                            <Image
                               src={product.image}
                               alt={product.name}
+                              width={48}
+                              height={56}
                               className="h-14 w-12 rounded-md bg-gray-100 object-cover"
                             />
 
@@ -884,7 +893,7 @@ export default function AdminOrders({
                     className="w-full rounded-lg border border-gray-300 px-3 py-3"
                   />
                   <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Use exactly "Featured" to place this product in the homepage Featured Finds section. Other labels such as "New Arrival" appear as product badges.
+                    Use exactly &quot;Featured&quot; to place this product in the homepage Featured Finds section. Other labels such as &quot;New Arrival&quot; appear as product badges.
                   </p>
                 </div>
 
