@@ -7,7 +7,7 @@ import { createClient } from "@/utils/supabase/client";
 import BlogManager from "@/components/admin/blog-manager";
 import type { BlogPost } from "@/lib/blog";
 
-type Product = {
+export type Product = {
   id: string;
   brand: "jahans-thread" | "womenzone" | "pretty-finds" | "shyamol";
   name: string;
@@ -23,7 +23,7 @@ type Product = {
   is_published: boolean;
 };
 
-type Order = {
+export type Order = {
   id: string;
   order_number: string;
   full_address: string;
