@@ -25,20 +25,21 @@ export type BrandConfig = {
   cardBackground: string;
 };
 
-export default function BrandStorefront({ config }: { config: BrandConfig }) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function BrandStorefront({ config, initialProducts }: { config: BrandConfig; initialProducts: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [sortOrder, setSortOrder] = useState("featured");
 
   useEffect(() => {
+    setProducts(initialProducts);
+  }, [initialProducts]);
+
+  useEffect(() => {
     let active = true;
 
     async function loadProducts() {
-      setLoading(true);
-      setLoadError("");
-
       const supabase = createClient();
       const { data, error } = await supabase
         .from("products")
@@ -52,8 +53,9 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
       if (error) {
         console.error("Brand products could not be loaded:", error.message);
         setLoadError("We couldn't load this collection. Please refresh the page.");
-        setProducts([]);
+        // Keep the server-rendered products visible if the browser refresh fails.
       } else {
+        setLoadError("");
         setProducts((data ?? []).map((row) => mapProductRow(row as ProductRow)));
       }
 
@@ -62,7 +64,7 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
 
     loadProducts();
     return () => { active = false; };
-  }, [config.brand]);
+  }, [config.brand, initialProducts.length]);
 
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(products.map((product) => product.category)))],
@@ -84,8 +86,45 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
 
   const heroProduct = products.find((product) => product.available) ?? products[0];
 
+  const brandUrl = "https://www.styledbywomenzone.com/" + config.brand;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": brandUrl + "#collection",
+    url: brandUrl,
+    name: config.name + " | Styled By Womenzone",
+    description: config.intro,
+    isPartOf: { "@id": "https://www.styledbywomenzone.com/#website" },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: initialProducts.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          name: product.name,
+          image: [new URL(product.image, "https://www.styledbywomenzone.com").toString()],
+          url: "https://www.styledbywomenzone.com/product/" + encodeURIComponent(product.id),
+          sku: product.id,
+          category: product.category,
+          brand: { "@type": "Brand", name: config.name },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "BDT",
+            price: product.price,
+            availability: product.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+          },
+        },
+      })),
+    },
+  };
+
   return (
     <main className={`min-h-screen ${config.pageBackground} text-[#332b28]`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <div className={`${config.accent} px-4 py-2 text-center text-[10px] tracking-[2px] text-white sm:text-xs`}>
         {config.announcement}
       </div>

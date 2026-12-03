@@ -7,9 +7,13 @@ import SiteHeader from "@/components/site-header";
 import { mapProductRow, type Product, type ProductRow } from "@/data/products";
 import { createClient } from "@/utils/supabase/client";
 
-export default function ShyamolStorefront() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function ShyamolStorefront({ initialProducts }: { initialProducts: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setProducts(initialProducts);
+  }, [initialProducts]);
 
   useEffect(() => {
     let active = true;
@@ -27,7 +31,7 @@ export default function ShyamolStorefront() {
 
       if (error) {
         console.error("Shyamol products could not be loaded:", error.message);
-        setProducts([]);
+        // Keep the server-rendered products visible if the browser refresh fails.
       } else {
         setProducts((data ?? []).map((row) => mapProductRow(row as ProductRow)));
       }
@@ -37,10 +41,49 @@ export default function ShyamolStorefront() {
 
     loadProducts();
     return () => { active = false; };
-  }, []);
+  }, [initialProducts.length]);
+
+  const collectionUrl = "https://www.styledbywomenzone.com/shyamol";
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": collectionUrl + "#collection",
+    url: collectionUrl,
+    name: "Shyamol | Styled By Womenzone",
+    description: "Explore Shyamol, the handcrafted and designer collection within Styled By Womenzone, celebrating artistic details and thoughtful design.",
+    isPartOf: { "@id": "https://www.styledbywomenzone.com/#website" },
+    ...(initialProducts.length > 0 ? {
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: initialProducts.map((product, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Product",
+            name: product.name,
+            image: [new URL(product.image, "https://www.styledbywomenzone.com").toString()],
+            url: "https://www.styledbywomenzone.com/product/" + encodeURIComponent(product.id),
+            sku: product.id,
+            category: product.category,
+            brand: { "@type": "Brand", name: "Shyamol" },
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "BDT",
+              price: product.price,
+              availability: product.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            },
+          },
+        })),
+      },
+    } : {}),
+  };
 
   return (
     <main className="min-h-screen bg-[#fbf8f1] text-[#40382d]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <div className="bg-[#6f5a3f] px-4 py-2 text-center text-[10px] tracking-[2px] text-white">SHYAMOL · HANDCRAFTED WITH CHARACTER</div>
       <SiteHeader />
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24 lg:px-12">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import BrandStorefront, { type BrandConfig } from "@/components/brand-storefront";
+import { getPublishedProductsByBrand } from "@/data/server-products";
 
 const config: BrandConfig = {
   brand: "pretty-finds",
@@ -19,8 +20,11 @@ const config: BrandConfig = {
   cardBackground: "bg-[#fbf3f4]",
 };
 
-export default function PrettyFindsPage() {
-  return <BrandStorefront config={config} />;
+export const dynamic = "force-dynamic";
+
+export default async function PrettyFindsPage() {
+  const initialProducts = await getPublishedProductsByBrand("pretty-finds");
+  return <BrandStorefront config={config} initialProducts={initialProducts} />;
 }
 
 export const metadata: Metadata = {
