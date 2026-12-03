@@ -10,6 +10,7 @@ const links = [
   { href: "/womenzone", label: "WomenZone" },
   { href: "/pretty-finds", label: "Pretty Finds" },
   { href: "/shyamol", label: "Shyamol" },
+  { href: "/blog", label: "Journal" },
 ];
 
 export default function SiteHeader() {
