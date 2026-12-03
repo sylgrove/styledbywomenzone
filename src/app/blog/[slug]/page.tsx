@@ -86,6 +86,21 @@ export default async function BlogArticlePage({ params }: PageProps) {
             </section>
           ))}
         </div>
+        <div className="mt-14 border border-[#e9dfd8] bg-[#faf6f1] p-6 sm:p-8">
+          <p className="text-[9px] tracking-[2px] text-[#9b7770]">EXPLORE THE COLLECTION</p>
+          <h2 className="mt-3 font-serif text-2xl text-[#403331]">Bring the ideas into your own style.</h2>
+          <p className="mt-3 text-sm leading-7 text-[#786e68]">
+            {article.slug === "how-to-style-kurtis"
+              ? "Explore clothing and everyday looks from Jahan's Thread."
+              : "Explore jewellery and finishing touches from WomenZone."}
+          </p>
+          <Link
+            href={article.slug === "how-to-style-kurtis" ? "/jahans-thread" : "/womenzone"}
+            className="mt-5 inline-block bg-[#493638] px-6 py-3 text-[9px] tracking-[2px] text-white transition hover:bg-[#76575a]"
+          >
+            {article.slug === "how-to-style-kurtis" ? "SHOP JAHAN'S THREAD" : "EXPLORE WOMENZONE"}
+          </Link>
+        </div>
         <div className="mt-14 border-t border-[#eee5df] pt-8">
           <Link href="/blog" className="text-xs tracking-wide text-[#765d55] underline underline-offset-4">MORE FROM THE STYLE JOURNAL</Link>
         </div>
