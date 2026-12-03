@@ -1,9 +1,21 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { blogArticles } from "@/data/blog";
+
+export const metadata: Metadata = {
+  title: "Style Journal | Fashion, Jewellery & Beauty Guides",
+  description:
+    "Read practical clothing and jewellery styling ideas, accessory inspiration and care guides from Styled By Womenzone.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    title: "Style Journal | Styled By Womenzone",
+    description:
+      "Practical clothing and jewellery styling ideas, accessory inspiration and care guides.",
+  },
+};
 
 export default function BlogPage() {
   return (
