@@ -123,7 +123,7 @@ export default function BlogManager() {
     setEditor((current) => current ? { ...current, [key]: value } : current);
   }
 
-  function updateBlock(index: number, patch: Partial<BlogContentBlock>) {
+  function updateBlock(index: number, patch: Record<string, unknown>) {
     setEditor((current) => {
       if (!current) return current;
       const content = [...current.content_blocks];
