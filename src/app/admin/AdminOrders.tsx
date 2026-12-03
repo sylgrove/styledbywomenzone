@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import BlogManager from "@/components/admin/blog-manager";
+import type { BlogPost } from "@/lib/blog";
 
 type Product = {
   id: string;
@@ -54,6 +55,7 @@ type Order = {
 type Props = {
   orders: Order[];
   products: Product[];
+  blogPosts: BlogPost[];
 };
 
 const BRANDS = [
@@ -96,6 +98,7 @@ function createProductId(brand: Product["brand"], name: string) {
 export default function AdminOrders({
   orders: initialOrders,
   products: initialProducts,
+  blogPosts,
 }: Props) {
   const router = useRouter();
   const supabase = createClient();
@@ -701,7 +704,7 @@ export default function AdminOrders({
           </section>
         )}
 
-        {activeTab === "blog" && <BlogManager />}
+        {activeTab === "blog" && <BlogManager initialPosts={blogPosts} />}
 
         {/* ADD / EDIT PRODUCT MODAL */}
 
