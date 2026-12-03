@@ -94,7 +94,7 @@ export default function CartPage() {
           <div className="mx-auto max-w-xl border border-[#e9e2dc] bg-white px-6 py-16 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#f7f0eb] text-2xl text-[#806052]">♡</div>
             <h2 className="mt-5 text-xl font-medium">Your bag is empty</h2>
-            <p className="mt-3 text-sm text-gray-500">Looks like you haven't added anything to your bag yet.</p>
+            <p className="mt-3 text-sm text-gray-500">Looks like you haven&apos;t added anything to your bag yet.</p>
             <Link href="/" className="mt-8 inline-block bg-[#302622] px-8 py-4 text-xs tracking-[0.2em] text-white transition hover:bg-[#59463d]">EXPLORE OUR COLLECTIONS</Link>
           </div>
         ) : (
