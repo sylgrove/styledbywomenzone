@@ -52,8 +52,10 @@ export default function BrandStorefront({ config, initialProducts }: { config: B
 
       if (error) {
         console.error("Brand products could not be loaded:", error.message);
-        setLoadError("We couldn't load this collection. Please refresh the page.");
-        // Keep the server-rendered products visible if the browser refresh fails.
+        if (initialProducts.length === 0) {
+          setLoadError("We couldn't load this collection. Please refresh the page.");
+        }
+        // Keep server-rendered products visible if the browser refresh fails.
       } else {
         setLoadError("");
         setProducts((data ?? []).map((row) => mapProductRow(row as ProductRow)));
