@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import BrandStorefront, { type BrandConfig } from "@/components/brand-storefront";
 
 const config: BrandConfig = {
@@ -21,3 +22,14 @@ const config: BrandConfig = {
 export default function PrettyFindsPage() {
   return <BrandStorefront config={config} />;
 }
+
+export const metadata: Metadata = {
+  title: "Accessories & Beauty Finds | Pretty Finds",
+  description: "Explore beauty favourites, playful accessories and everyday essentials from Pretty Finds at Styled By Womenzone.",
+  alternates: { canonical: "/pretty-finds" },
+  openGraph: {
+    type: "website",
+    title: "Accessories & Beauty Finds | Pretty Finds",
+    description: "Explore beauty favourites, playful accessories and everyday essentials from Pretty Finds at Styled By Womenzone.",
+  },
+};

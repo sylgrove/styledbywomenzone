@@ -522,15 +522,15 @@ export default function AdminOrders({
                             className="rounded-md border border-gray-300 bg-white px-2 py-2"
                           >
                             {[
-                              "Pending",
-                              "Confirmed",
-                              "Processing",
-                              "Shipped",
-                              "Delivered",
-                              "Cancelled",
+                              "pending",
+                              "confirmed",
+                              "processing",
+                              "shipped",
+                              "delivered",
+                              "cancelled",
                             ].map((status) => (
                               <option key={status} value={status}>
-                                {status}
+                                {status.charAt(0).toUpperCase() + status.slice(1)}
                               </option>
                             ))}
                           </select>
@@ -880,9 +880,12 @@ export default function AdminOrders({
                         badge: event.target.value,
                       })
                     }
-                    placeholder="e.g. New Arrival, Best Seller"
+                    placeholder="Featured (homepage), New Arrival, Best Seller"
                     className="w-full rounded-lg border border-gray-300 px-3 py-3"
                   />
+                  <p className="mt-1 text-xs leading-5 text-gray-500">
+                    Use exactly "Featured" to place this product in the homepage Featured Finds section. Other labels such as "New Arrival" appear as product badges.
+                  </p>
                 </div>
 
                 {/* OPTIONS */}

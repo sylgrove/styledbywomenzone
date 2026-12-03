@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import BrandStorefront, { type BrandConfig } from "@/components/brand-storefront";
 
 const config: BrandConfig = {
@@ -21,3 +22,14 @@ const config: BrandConfig = {
 export default function JahansThreadPage() {
   return <BrandStorefront config={config} />;
 }
+
+export const metadata: Metadata = {
+  title: "Women's Clothing & Fashion | Jahan's Thread",
+  description: "Explore women's clothing from Jahan's Thread at Styled By Womenzone. Discover thoughtfully selected three-piece sets and everyday fashion styles in Bangladesh.",
+  alternates: { canonical: "/jahans-thread" },
+  openGraph: {
+    type: "website",
+    title: "Women's Clothing & Fashion | Jahan's Thread",
+    description: "Explore women's clothing from Jahan's Thread at Styled By Womenzone. Discover thoughtfully selected three-piece sets and everyday fashion styles in Bangladesh.",
+  },
+};

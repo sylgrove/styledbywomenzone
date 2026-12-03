@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import BrandStorefront, { type BrandConfig } from "@/components/brand-storefront";
 
 const config: BrandConfig = {
@@ -21,3 +22,14 @@ const config: BrandConfig = {
 export default function WomenZonePage() {
   return <BrandStorefront config={config} />;
 }
+
+export const metadata: Metadata = {
+  title: "Fashion Jewellery | WomenZone",
+  description: "Discover fashion jewellery at WomenZone, from everyday rings and bracelets to statement accessories. Explore the collection at Styled By Womenzone.",
+  alternates: { canonical: "/womenzone" },
+  openGraph: {
+    type: "website",
+    title: "Fashion Jewellery | WomenZone",
+    description: "Discover fashion jewellery at WomenZone, from everyday rings and bracelets to statement accessories. Explore the collection at Styled By Womenzone.",
+  },
+};
