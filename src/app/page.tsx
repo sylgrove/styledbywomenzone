@@ -52,6 +52,24 @@ const featuredProductIds = [
   "pretty-finds-beauty-blender",
 ];
 
+const frequentlyAskedQuestions = [
+  {
+    question: "What can I shop for at Styled By Womenzone?",
+    answer:
+      "Explore women's clothing from Jahan's Thread, jewellery from WomenZone, accessories and beauty finds from Pretty Finds, and handcrafted or designer pieces from Shyamol.",
+  },
+  {
+    question: "How do I place an order?",
+    answer:
+      "Choose a product, add it to your shopping bag, then continue to checkout. Enter your contact and delivery details and submit your order.",
+  },
+  {
+    question: "Which payment method is currently available?",
+    answer:
+      "Cash on Delivery is currently the payment method supported at checkout.",
+  },
+];
+
 export default async function Home() {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -140,13 +158,31 @@ export default async function Home() {
           <div className="relative mx-auto w-full max-w-lg">
             <div className="absolute -right-5 -top-5 h-32 w-32 rounded-full bg-[#f0e2df] blur-2xl" />
             <div className="absolute -bottom-5 -left-5 h-36 w-36 rounded-full bg-[#e8e0d4] blur-2xl" />
-            <div className="relative flex min-h-[360px] flex-col items-center justify-center border border-[#e9ded7] bg-[#f7f0eb] px-8 py-12 text-center sm:min-h-[440px]">
-              <span className="text-[10px] tracking-[5px] text-[#9a7770]">WELCOME TO</span>
-              <Image src="/logos/styledbywomenzone.png" alt="Styled By Womenzone" width={330} height={150} priority className="mt-7 h-auto w-4/5 max-w-[300px] object-contain" />
-              <div className="my-7 h-px w-16 bg-[#b99b8c]" />
-              <p className="font-serif text-2xl italic text-[#765d55]">Curated with love.</p>
-              <p className="mt-3 text-[9px] tracking-[3px] text-[#99847a]">STYLE THAT SPEAKS TO YOU</p>
-            </div>
+            {liveProducts[0] ? (
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-[#f2eae4] shadow-[0_18px_50px_rgba(69,48,42,0.10)]">
+                <Image
+                  src={liveProducts[0].image}
+                  alt={liveProducts[0].name}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#211715]/75 via-[#211715]/25 to-transparent px-6 pb-7 pt-24 text-white sm:px-8">
+                  <p className="text-[9px] tracking-[3px] text-white/80">A LITTLE SOMETHING BEAUTIFUL</p>
+                  <p className="mt-2 font-serif text-2xl">{liveProducts[0].name}</p>
+                  <p className="mt-2 text-sm">৳{liveProducts[0].price.toLocaleString("en-BD")}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="relative flex min-h-[360px] flex-col items-center justify-center border border-[#e9ded7] bg-[#f7f0eb] px-8 py-12 text-center sm:min-h-[440px]">
+                <span className="text-[10px] tracking-[5px] text-[#9a7770]">WELCOME TO</span>
+                <Image src="/logos/styledbywomenzone.png" alt="Styled By Womenzone" width={330} height={150} priority className="mt-7 h-auto w-4/5 max-w-[300px] object-contain" />
+                <div className="my-7 h-px w-16 bg-[#b99b8c]" />
+                <p className="font-serif text-2xl italic text-[#765d55]">Curated with love.</p>
+                <p className="mt-3 text-[9px] tracking-[3px] text-[#99847a]">STYLE THAT SPEAKS TO YOU</p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -315,6 +351,26 @@ export default async function Home() {
         </div>
       </section>
 
+      <section id="frequently-asked-questions" className="px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="mb-10 text-center">
+            <p className="text-[10px] tracking-[4px] text-[#a17b72]">A FEW USEFUL DETAILS</p>
+            <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">Frequently asked questions</h2>
+          </div>
+          <div className="divide-y divide-[#e9dfd8] border-y border-[#e9dfd8]">
+            {frequentlyAskedQuestions.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-lg text-[#493638] marker:content-none sm:text-xl">
+                  {item.question}
+                  <span aria-hidden="true" className="text-xl text-[#a47777] transition group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-3xl pt-4 text-sm leading-7 text-[#786e68]">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="about" className="px-6 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-20">
           <div className="relative flex min-h-[300px] items-center justify-center bg-[#eee5dc] p-10">
@@ -342,6 +398,20 @@ export default async function Home() {
         <Link href="#brands" className="mt-8 inline-block border border-[#d9c0b6] px-8 py-4 text-[10px] tracking-[2px] text-white transition hover:bg-white hover:text-[#493638]">START EXPLORING</Link>
       </section>
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: frequentlyAskedQuestions.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <footer id="contact" className="bg-[#f8f4ef] px-6 pb-8 pt-14">
         <div className="mx-auto grid max-w-7xl gap-10 border-b border-[#e6ddd5] pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -350,7 +420,7 @@ export default async function Home() {
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">EXPLORE</h3>
-            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
+            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">OUR BRANDS</h3>
