@@ -84,6 +84,26 @@ const frequentlyAskedQuestions = [
     answer:
       "Cash on Delivery is currently the payment method supported at checkout.",
   },
+  {
+    question: "How much is delivery in Bangladesh?",
+    answer:
+      "Checkout currently shows ৳80 for delivery inside Dhaka and ৳130 for delivery outside Dhaka. The applicable charge is shown in your order total before you submit the order.",
+  },
+  {
+    question: "Can I select a product shade or size?",
+    answer:
+      "Some products include selectable options such as makeup shades or bangle sizes. When options are shown on a product page, choose one before adding the item to your bag.",
+  },
+  {
+    question: "Can I order from outside Dhaka?",
+    answer:
+      "Yes. The checkout includes an outside-Dhaka delivery option. Enter your full delivery address and a reachable phone number, then review the delivery charge before submitting your order.",
+  },
+  {
+    question: "Where can I find styling and shopping advice?",
+    answer:
+      "Visit the Style Journal for practical clothing, jewellery, care and online-shopping guides for Bangladesh and Sylhet.",
+  },
 ];
 
 export default async function Home() {
@@ -433,7 +453,7 @@ export default async function Home() {
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">EXPLORE</h3>
-            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
+            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/faq" className="block hover:text-[#a47777]">Shopping FAQs</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">OUR BRANDS</h3>
