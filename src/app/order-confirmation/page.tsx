@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { writeCart } from "@/lib/cart";
@@ -33,31 +33,67 @@ type Order = {
   createdAt: string;
 };
 
+const ORDER_STORAGE_KEY = "styledbywomenzone-pending-order";
+
+function subscribeToPendingOrder(onStoreChange: () => void) {
+  if (typeof window === "undefined") return () => undefined;
+  window.addEventListener("storage", onStoreChange);
+  return () => window.removeEventListener("storage", onStoreChange);
+}
+
+function getPendingOrderSnapshot() {
+  try {
+    return window.sessionStorage.getItem(ORDER_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function parsePendingOrder(savedOrder: string | null): Order | null {
+  if (!savedOrder) return null;
+
+  try {
+    const parsed: unknown = JSON.parse(savedOrder);
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      "customer" in parsed &&
+      "items" in parsed &&
+      parsed.customer &&
+      Array.isArray(parsed.items)
+    ) {
+      return parsed as Order;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
 export default function OrderConfirmationPage() {
-  const [order, setOrder] = useState<Order | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const hasHydrated = useSyncExternalStore(
+    subscribeToPendingOrder,
+    () => true,
+    () => false,
+  );
+  const savedOrder = useSyncExternalStore(
+    subscribeToPendingOrder,
+    getPendingOrderSnapshot,
+    () => null,
+  );
+  const order = useMemo(
+    () => (hasHydrated ? parsePendingOrder(savedOrder) : null),
+    [hasHydrated, savedOrder],
+  );
 
   useEffect(() => {
-    try {
-      const savedOrder = sessionStorage.getItem(
-        "styledbywomenzone-pending-order",
-      );
-
-      if (savedOrder) {
-        const parsedOrder = JSON.parse(savedOrder);
-        if (parsedOrder?.customer && Array.isArray(parsedOrder.items)) {
-          setOrder(parsedOrder);
-          writeCart([]);
-        }
-      }
-    } catch {
-      setOrder(null);
+    if (hasHydrated && order) {
+      writeCart([]);
     }
+  }, [hasHydrated, order]);
 
-    setLoaded(true);
-  }, []);
-
-  if (!loaded) {
+  if (!hasHydrated) {
     return (
       <main className="min-h-screen bg-[#faf8f6] flex items-center justify-center">
         <p className="text-sm tracking-widest text-gray-500">
