@@ -315,7 +315,7 @@ export default function ProductDetailsClient({ product, relatedProducts }: Produ
           <div className="relative h-[85vh] w-full max-w-3xl">
             <Image
               src={currentProduct.image}
-              alt={currentProduct.name}
+              alt={`${currentProduct.name} – ${currentProduct.category} from ${brandNames[currentProduct.brand]}`}
               fill
               sizes="90vw"
               className="object-contain"
