@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const safeFolder = typeof folder === "string" && /^[a-z0-9-]{1,120}$/i.test(folder)
       ? folder.toLowerCase()
       : "draft";
-    const path = \`posts/\${safeFolder}/\${crypto.randomUUID()}.\${extension}\`;
+    const path = "posts/" + safeFolder + "/" + crypto.randomUUID() + "." + extension;
     const bytes = await file.arrayBuffer();
 
     const { error: uploadError } = await admin.supabase.storage
