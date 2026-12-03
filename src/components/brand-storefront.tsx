@@ -103,7 +103,7 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
 
           <div className="relative min-h-[340px] sm:min-h-[480px] md:min-h-[620px]">
             {heroProduct ? (
-              <ProductImage product={heroProduct} fallbackLogo={config.logo} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <ProductImage key={`${heroProduct.id}-${heroProduct.image}`} product={heroProduct} fallbackLogo={config.logo} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             ) : (
               <div className="flex min-h-[340px] h-full items-center justify-center bg-[#e9e0d3] p-10 sm:min-h-[480px]">
                 <Image src={config.logo} alt={config.name} width={300} height={180} className="h-auto max-h-48 w-auto object-contain" />
@@ -213,10 +213,6 @@ function ProductImage({
   const imageSrc = imageFailed ? (localFallback ?? fallbackLogo) : product.image;
   const usingLogoFallback = imageFailed && !localFallback;
 
-  useEffect(() => {
-    setImageFailed(false);
-  }, [product.id, product.image]);
-
   return (
     <Image
       src={imageSrc}
@@ -234,7 +230,7 @@ function ProductCard({ product, config }: { product: Product; config: BrandConfi
   return (
     <article className="group min-w-0">
       <Link href={`/product/${product.id}`} className="relative block aspect-[4/5] overflow-hidden bg-[#eee7e2]">
-        <ProductImage product={product} fallbackLogo={config.logo} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+        <ProductImage key={`${product.id}-${product.image}`} product={product} fallbackLogo={config.logo} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
         {product.badge && <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54] sm:left-3 sm:top-3 sm:px-3">{product.badge}</span>}
         {!product.available && <span className="absolute bottom-2 left-2 bg-black/75 px-3 py-2 text-[8px] tracking-[1.5px] text-white">OUT OF STOCK</span>}
       </Link>
