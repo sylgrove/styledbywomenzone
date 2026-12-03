@@ -25,6 +25,13 @@ export type BrandConfig = {
   cardBackground: string;
 };
 
+const productBrandLabels = {
+  "jahans-thread": "Jahan's Thread",
+  womenzone: "WomenZone",
+  "pretty-finds": "Pretty Finds",
+  shyamol: "Shyamol",
+} as const;
+
 export default function BrandStorefront({ config, initialProducts }: { config: BrandConfig; initialProducts: Product[] }) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
@@ -257,7 +264,7 @@ function ProductImage({
   return (
     <Image
       src={imageSrc}
-      alt={`${product.name} – ${product.category} from ${config.name}`}
+      alt={`${product.name} – ${product.category} from ${productBrandLabels[product.brand]}`}
       fill={fill}
       sizes={sizes}
       priority={priority}
