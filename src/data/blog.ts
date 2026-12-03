@@ -328,7 +328,7 @@ export const blogArticles: BlogArticle[] = [
         ]
       }
     ]
-  }
+  },
   {
     slug: "how-to-style-kurtis",
     title: "How to Style Kurtis for Everyday and Festive Looks",
