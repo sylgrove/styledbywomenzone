@@ -257,7 +257,7 @@ function ProductImage({
   return (
     <Image
       src={imageSrc}
-      alt={product.name}
+      alt={`${product.name} – ${product.category} from ${config.name}`}
       fill={fill}
       sizes={sizes}
       priority={priority}
