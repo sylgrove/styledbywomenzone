@@ -36,6 +36,20 @@ export default async function BlogArticlePage({ params }: PageProps) {
   if (!article) notFound();
 
   const articleUrl = `https://www.styledbywomenzone.com/blog/${article.slug}`;
+  const clothingGuideSlugs = new Set([
+    "how-to-style-kurtis",
+    "eid-outfit-ideas-bangladesh",
+    "choose-three-piece-online-bangladesh",
+    "everyday-modest-wardrobe-bangladesh",
+    "sylhet-wedding-guest-outfit-guide",
+    "eid-shopping-checklist-sylhet",
+    "online-fashion-shopping-sylhet",
+  ]);
+  const shopHref = clothingGuideSlugs.has(article.slug) ? "/jahans-thread" : "/womenzone";
+  const shopDescription = clothingGuideSlugs.has(article.slug)
+    ? "Explore clothing and everyday styles from Jahan's Thread."
+    : "Explore jewellery and finishing touches from WomenZone.";
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -89,16 +103,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
         <div className="mt-14 border border-[#e9dfd8] bg-[#faf6f1] p-6 sm:p-8">
           <p className="text-[9px] tracking-[2px] text-[#9b7770]">EXPLORE THE COLLECTION</p>
           <h2 className="mt-3 font-serif text-2xl text-[#403331]">Bring the ideas into your own style.</h2>
-          <p className="mt-3 text-sm leading-7 text-[#786e68]">
-            {article.slug === "how-to-style-kurtis"
-              ? "Explore clothing and everyday looks from Jahan's Thread."
-              : "Explore jewellery and finishing touches from WomenZone."}
-          </p>
+          <p className="mt-3 text-sm leading-7 text-[#786e68]">{shopDescription}</p>
           <Link
-            href={article.slug === "how-to-style-kurtis" ? "/jahans-thread" : "/womenzone"}
+            href={shopHref}
             className="mt-5 inline-block bg-[#493638] px-6 py-3 text-[9px] tracking-[2px] text-white transition hover:bg-[#76575a]"
           >
-            {article.slug === "how-to-style-kurtis" ? "SHOP JAHAN'S THREAD" : "EXPLORE WOMENZONE"}
+            {clothingGuideSlugs.has(article.slug) ? "SHOP JAHAN'S THREAD" : "EXPLORE WOMENZONE"}
           </Link>
         </div>
         <div className="mt-14 border-t border-[#eee5df] pt-8">

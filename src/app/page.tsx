@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { mapProductRow, type ProductRow } from "@/data/products";
+import { blogArticles } from "@/data/blog";
 import { createClient } from "@/utils/supabase/server";
 
 export const metadata: Metadata = {
@@ -84,6 +85,12 @@ const frequentlyAskedQuestions = [
       "Cash on Delivery is currently the payment method supported at checkout.",
   },
 ];
+
+const homepageJournalArticles = [
+  "eid-outfit-ideas-bangladesh",
+  "sylhet-wedding-guest-outfit-guide",
+  "choose-three-piece-online-bangladesh",
+].flatMap((slug) => blogArticles.filter((article) => article.slug === slug));
 
 export default async function Home() {
   const supabase = await createClient();
@@ -228,29 +235,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="shop-by-category" className="bg-[#faf6f1] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 text-center">
-            <p className="text-[10px] tracking-[4px] text-[#a17b72]">FIND YOUR FAVOURITES</p>
-            <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">Shop by category</h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#82766e]">Explore clothing, jewellery, accessories and handcrafted pieces from our four distinctive collections.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
-            {[
-              { title: "Women's Clothing", detail: "Kurtis, three pieces & more", href: "/jahans-thread", tint: "bg-[#f2e3e1]" },
-              { title: "Jewellery", detail: "Earrings, necklaces & sets", href: "/womenzone", tint: "bg-[#eae4e3]" },
-              { title: "Accessories & Beauty", detail: "Bags, beauty & everyday finds", href: "/pretty-finds", tint: "bg-[#f6e4e9]" },
-              { title: "Handcrafted Finds", detail: "Artisan and designer pieces", href: "/shyamol", tint: "bg-[#ebe6db]" },
-            ].map((category) => (
-              <Link key={category.title} href={category.href} className={`group flex min-h-36 flex-col justify-between border border-[#e8ddd5] p-5 transition hover:-translate-y-1 hover:shadow-md sm:min-h-44 sm:p-7 ${category.tint}`}>
-                <span className="font-serif text-xl text-[#493638] sm:text-2xl">{category.title}</span>
-                <span className="mt-5 text-[10px] leading-5 tracking-wide text-[#786e68]">{category.detail}<span className="ml-2 text-[#a47777] transition group-hover:ml-3">→</span></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {featuredProducts.length > 0 && (
         <section id="featured-products" className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-7xl">
@@ -341,23 +325,20 @@ export default async function Home() {
             <div>
               <p className="text-[10px] tracking-[4px] text-[#a17b72]">IDEAS, INSPIRATION & CARE</p>
               <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">The Style Journal</h2>
-              <p className="mt-3 max-w-xl text-sm leading-7 text-[#82766e]">Practical styling ideas, jewellery guides and thoughtful ways to care for the pieces you love.</p>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-[#82766e]">Bangladesh and Sylhet style guides, jewellery inspiration and practical advice for the pieces you love.</p>
             </div>
             <Link href="/blog" className="text-xs text-[#765d55] underline underline-offset-4">Visit the journal</Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-3">
-            {[
-              { title: "How to Style Kurtis for Everyday and Festive Looks", category: "CLOTHING & STYLE", image: "/products/jahans-thread/black-three-piece.png", href: "/blog/how-to-style-kurtis" },
-              { title: "A Simple Guide to Caring for Artificial Jewellery", category: "JEWELLERY CARE", image: "/products/womenzone/cuff-bracelets.png", href: "/blog/how-to-care-for-artificial-jewellery" },
-              { title: "Choosing Jewellery to Complement Your Outfit", category: "STYLING GUIDE", image: "/products/womenzone/green-stone-ring.png", href: "/blog/choosing-jewellery-for-your-outfit" },
-            ].map((article) => (
-              <Link href={article.href} key={article.href} className="group bg-white">
+            {homepageJournalArticles.map((article) => (
+              <Link href={`/blog/${article.slug}`} key={article.slug} className="group bg-white">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#eee7e2]">
                   <Image src={article.image} alt={article.title} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="p-5 sm:p-6">
                   <p className="text-[9px] tracking-[2px] text-[#9b7770]">{article.category}</p>
                   <h3 className="mt-3 font-serif text-xl leading-snug text-[#403331]">{article.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#82766e]">{article.excerpt}</p>
                   <span className="mt-5 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">READ ARTICLE</span>
                 </div>
               </Link>

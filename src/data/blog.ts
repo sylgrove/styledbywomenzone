@@ -17,6 +17,319 @@ export type BlogArticle = {
 
 export const blogArticles: BlogArticle[] = [
   {
+    slug: "eid-outfit-ideas-bangladesh",
+    title: "Eid Outfit Ideas in Bangladesh: Comfort, Colour and Finishing Touches",
+    excerpt: "Plan an Eid look that feels special and comfortable, from choosing your outfit to balancing jewellery and accessories.",
+    category: "BANGLADESH STYLE",
+    image: "/products/jahans-thread/black-three-piece.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Plan around how you will spend the day",
+        paragraphs: [
+          "Eid can involve several different moments: getting ready for prayers, meeting relatives, visiting friends or attending an evening gathering. Think about your plans before choosing an outfit. A look that is comfortable for a long day may be different from something you would choose for a short dinner or a more formal invitation.",
+          "You do not need a separate outfit for every visit. A well-chosen three-piece, kurti or other favourite outfit can be styled in different ways with a change of dupatta, jewellery or footwear."
+        ]
+      },
+      {
+        heading: "Choose fabric and fit before the details",
+        paragraphs: [
+          "For warm conditions, many people prefer outfits that feel light and allow movement. Check the fabric information, lining, thickness and care instructions rather than relying on a product name alone. If you are shopping online, look for close-up photographs and ask the seller about any detail that is not clear.",
+          "Pay attention to garment measurements as well as the size label. Chest, length and sleeve measurements can help you judge how a particular design may fit."
+        ]
+      },
+      {
+        heading: "Build a balanced colour palette",
+        paragraphs: [
+          "You can create a coordinated look by repeating one colour from your outfit in your footwear, bag or jewellery. Soft neutrals can make a detailed outfit feel calmer, while a brighter accessory can add interest to a simpler look.",
+          "If your outfit already has embroidery, prints or embellishment, let one accessory take the lead. With a plain outfit, a statement earring, bracelet or necklace can become the focal point."
+        ]
+      },
+      {
+        heading: "Finish with comfort in mind",
+        paragraphs: [
+          "Try the complete outfit before the occasion, including the shoes and any layers. Check that you can sit, walk and move comfortably, and make sure jewellery clasps feel secure. A thoughtful Eid look should feel like your own style, not a costume you have to manage all day."
+        ],
+        tips: [
+          "Choose the outfit based on the day's plans.",
+          "Check fabric details and measurements before ordering.",
+          "Coordinate one or two colours instead of matching everything.",
+          "Wear comfortable footwear and secure accessories."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "choose-three-piece-online-bangladesh",
+    title: "How to Choose a Three-Piece Set Online in Bangladesh",
+    excerpt: "A practical checklist for checking fabric, measurements, included pieces, product photos and ordering details before you buy.",
+    category: "BANGLADESH BUYING GUIDE",
+    image: "/products/jahans-thread/floral-silk-three-piece.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Confirm exactly what is included",
+        paragraphs: [
+          "A three-piece listing should make it clear which pieces are included. Check whether the set contains the main kameez, bottom and dupatta, and whether any pictured accessory is only for styling. Do not assume that every item in a photograph is part of the purchase.",
+          "Read the product description carefully. If the listing does not explain the components, ask the seller to confirm before placing the order."
+        ]
+      },
+      {
+        heading: "Look beyond the size name",
+        paragraphs: [
+          "Small, medium and large are not identical across every seller or design. Look for garment measurements such as chest, length, sleeve and trouser length. Compare those numbers with an outfit you already own that fits comfortably.",
+          "Also check whether the fabric has stretch, whether the cut is straight or relaxed, and whether the garment is lined. These details can affect how the set feels and falls."
+        ]
+      },
+      {
+        heading: "Assess fabric and colour from the listing",
+        paragraphs: [
+          "Look for the fabric composition, texture and care instructions. A close-up photograph can help you understand the weave or surface finish, while a full-length image helps you see the overall design. Screens and lighting can change how colours appear, so use more than one photograph where possible.",
+          "If fabric type, transparency or lining is not stated, ask for clarification. A product image alone cannot confirm how a garment will feel or behave after washing."
+        ]
+      },
+      {
+        heading: "Check the full order details",
+        paragraphs: [
+          "Before confirming an online order in Bangladesh, review the listed price, delivery charge, payment options and the seller's exchange or return terms. Make sure your contact number and delivery address are accurate. Keep the order confirmation so you can refer to the selected design and options later.",
+          "A few minutes spent checking details can prevent disappointment and make online clothing shopping more straightforward."
+        ],
+        tips: [
+          "Confirm all three pieces and any included accessories.",
+          "Compare measurements with a garment you already own.",
+          "Check fabric, lining, close-up photos and care details.",
+          "Read the seller's delivery and exchange terms before ordering."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "monsoon-clothing-jewellery-care-bangladesh",
+    title: "Monsoon Care for Clothes and Fashion Jewellery in Bangladesh",
+    excerpt: "Simple habits for drying, storing and looking after outfits and accessories during rainy, humid days.",
+    category: "BANGLADESH CARE GUIDE",
+    image: "/products/womenzone/cuff-bracelets.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Let clothing dry fully before storing",
+        paragraphs: [
+          "During rainy and humid periods, clothes may take longer to dry. Make sure an outfit is completely dry before putting it away. Storing slightly damp fabric can lead to unpleasant odours and may damage delicate materials over time.",
+          "After coming home in wet weather, separate damp clothing from dry items. Follow the care label for washing and drying, especially for embroidered, embellished or delicate pieces."
+        ]
+      },
+      {
+        heading: "Protect accessories from moisture",
+        paragraphs: [
+          "Fashion jewellery can be affected by moisture, sweat, perfume and cosmetics. Remove accessories before bathing, swimming, exercising or doing household cleaning. After wearing, wipe each piece gently with a clean, soft and dry cloth.",
+          "Avoid using strong cleaners or soaking jewellery unless the maker specifically recommends that method. Plated surfaces, glued stones and decorative details can require gentle handling."
+        ]
+      },
+      {
+        heading: "Store pieces with a little space",
+        paragraphs: [
+          "Keep jewellery in separate pouches or compartments so chains do not tangle and pieces do not rub against one another. Choose a dry storage area away from direct sunlight and excess humidity. A closed box is useful, but only put items away when they are dry.",
+          "For clothing, leave enough space between garments for air to circulate and avoid packing freshly worn items straight back into a wardrobe."
+        ]
+      },
+      {
+        heading: "Make a quick care routine",
+        paragraphs: [
+          "A small routine after each wear is easier than trying to clean or repair several items at once. Check clasps, buttons and embellishments before wearing a favourite piece again. If something feels loose or damaged, set it aside until it can be repaired."
+        ],
+        tips: [
+          "Dry clothes completely before folding or hanging them away.",
+          "Wipe fashion jewellery with a soft, dry cloth after wearing.",
+          "Keep accessories in separate, dry compartments.",
+          "Follow the care label and product-specific instructions."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "everyday-modest-wardrobe-bangladesh",
+    title: "Building an Everyday Modest Wardrobe in Bangladesh",
+    excerpt: "Create easy outfit combinations with versatile kurtis, relaxed silhouettes, useful layers and accessories you will reach for often.",
+    category: "BANGLADESH STYLE",
+    image: "/products/jahans-thread/magenta-coord-set.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Start with pieces that work more than once",
+        paragraphs: [
+          "An everyday wardrobe does not need to be large. Begin with a few kurtis, long tops or coordinated sets that you feel comfortable wearing in different settings. Choose colours that work with more than one bottom, so you can create several outfits without buying a completely new look each time.",
+          "Think about your real routine: study, work, errands, family visits or time with friends. The best basic pieces are the ones that suit the places you actually go."
+        ]
+      },
+      {
+        heading: "Choose relaxed fits and practical fabrics",
+        paragraphs: [
+          "A modest outfit can be styled in many ways, from straight-cut kurtis with trousers to longer tops with wide-leg bottoms. Look for a silhouette that allows easy movement and feels right for you. Fabric weight, lining and ventilation matter, especially when you will be wearing an outfit for several hours.",
+          "When buying online, check actual garment measurements and fabric details. A size label by itself is not enough to judge fit."
+        ]
+      },
+      {
+        heading: "Use layers without making the outfit complicated",
+        paragraphs: [
+          "A dupatta, light outer layer or scarf can change the look of a simple outfit. Choose a layer that complements the base colour and can be arranged comfortably. For a busy print, a plain layer can create balance; for a plain outfit, a patterned layer can add interest.",
+          "Keep the rest of the accessories simple if you want an easy everyday combination."
+        ]
+      },
+      {
+        heading: "Make a small outfit formula",
+        paragraphs: [
+          "Try creating two or three combinations from the pieces you already own. For example, pair one neutral bottom with several kurtis, then use a different dupatta or jewellery choice to change the mood. Take note of combinations you enjoy so getting dressed becomes easier.",
+          "Personal style is not about following a fixed rule. It is about choosing pieces that suit your comfort, routine and preferences."
+        ],
+        tips: [
+          "Choose versatile colours that coordinate easily.",
+          "Prioritise comfort, fit and fabric details.",
+          "Use a dupatta or light layer to vary a simple look.",
+          "Select accessories that feel practical for your day."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sylhet-wedding-guest-outfit-guide",
+    title: "Sylhet Wedding Guest Style: Outfits and Jewellery That Work Together",
+    excerpt: "A local-minded guide to choosing a wedding guest outfit, coordinating jewellery and planning for different events in Sylhet.",
+    category: "SYLHET STYLE GUIDE",
+    image: "/products/womenzone/green-stone-ring.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Choose for the event, not just the photograph",
+        paragraphs: [
+          "A wedding celebration may include more than one gathering, and each invitation can have a different level of formality. Before choosing an outfit, check the event time, venue and any dress guidance from the hosts. A daytime family event may call for a lighter, easier-to-wear look, while an evening reception may suit a more detailed outfit.",
+          "For celebrations in Sylhet, think about how you will travel between locations and how long you expect to be on your feet. Comfort is part of looking polished."
+        ]
+      },
+      {
+        heading: "Coordinate the outfit and jewellery",
+        paragraphs: [
+          "A saree, salwar kameez or three-piece can each make a lovely wedding guest outfit. Let the design and colour of the clothing guide your accessories. With a heavily embellished neckline, earrings or a bracelet may be enough. With a simpler outfit, a necklace or a more noticeable pair of earrings can add a focal point.",
+          "You do not need every accessory to match exactly. Repeating one colour or choosing a complementary metal tone can create a balanced combination."
+        ]
+      },
+      {
+        heading: "Keep practical details in mind",
+        paragraphs: [
+          "Choose footwear that suits the venue and will remain comfortable throughout the event. Check that jewellery fastenings are secure and that a dupatta or scarf can be arranged without constant adjustment. If you are attending several functions, consider reusing one favourite accessory with different outfits.",
+          "If ordering clothing or jewellery online for a wedding, allow time to confirm measurements, options and delivery details before the event date. Avoid assuming that a listed size will fit without checking."
+        ]
+      },
+      {
+        heading: "Create one look at a time",
+        paragraphs: [
+          "Lay out the full outfit, including footwear, bag and jewellery, before the event. Take a quick photograph to see whether one element feels too dominant. If the look feels busy, remove one accessory; if it feels too plain, add one considered detail.",
+          "The goal is to feel comfortable celebrating with family and friends while wearing something that reflects your own style."
+        ],
+        tips: [
+          "Check the invitation, event time and venue first.",
+          "Choose one statement accessory and keep the rest balanced.",
+          "Prioritise comfortable footwear for long gatherings.",
+          "Order well ahead and verify fit and delivery details."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "eid-shopping-checklist-sylhet",
+    title: "Eid Shopping in Sylhet: A Practical Outfit-Planning Checklist",
+    excerpt: "Plan clothing, jewellery and accessories before Eid visits and gatherings, whether you shop locally or order online.",
+    category: "SYLHET EID GUIDE",
+    image: "/products/jahans-thread/floral-silk-three-piece.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "List the occasions you are dressing for",
+        paragraphs: [
+          "Before buying anything, write down the occasions you expect to attend during Eid. You may want one comfortable outfit for daytime visits and another look for a more formal gathering. Planning by occasion helps you avoid buying several pieces that all serve the same purpose.",
+          "If you are comparing options around Zindabazar or browsing online from another part of Sylhet, use the same checklist: occasion, comfort, fit, budget and how each piece works with items you already own."
+        ]
+      },
+      {
+        heading: "Build outfits around a few useful pieces",
+        paragraphs: [
+          "A favourite kurti, three-piece or other versatile outfit can be styled with a different dupatta, bag or jewellery choice. Select one or two colours that work across your planned outfits. This gives you flexibility without needing a completely new combination for every visit.",
+          "For daytime plans, think about how comfortable the fabric and fit will feel. For evening events, you may prefer a more detailed outfit or a statement accessory."
+        ]
+      },
+      {
+        heading: "Check online orders carefully",
+        paragraphs: [
+          "When ordering from a fashion website, read the full description and confirm which pieces are included. Review measurements, fabric details, product photographs, price and delivery charge. Make sure the seller's available payment and exchange terms are clear before confirming.",
+          "Enter your full address in Sylhet, including area, road, house or building details and a useful landmark where appropriate. Provide a phone number that the courier can reach."
+        ]
+      },
+      {
+        heading: "Leave room for the unexpected",
+        paragraphs: [
+          "Avoid leaving size-specific or occasion-critical purchases until the last moment. Give yourself time to ask questions about a product and check the order confirmation. Keep a simple backup outfit ready from your existing wardrobe in case plans change.",
+          "Eid preparation should make the celebrations easier, not add unnecessary pressure. Choose pieces you enjoy and can wear again."
+        ],
+        tips: [
+          "Plan outfits around the occasions you will attend.",
+          "Reuse versatile clothing with different accessories.",
+          "Confirm measurements, fabric, payment and delivery details.",
+          "Keep your address and phone number complete and accurate."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "online-fashion-shopping-sylhet",
+    title: "Online Fashion Shopping in Sylhet: What to Check Before You Order",
+    excerpt: "A straightforward checklist for Sylhet shoppers comparing clothing and jewellery online, from product details to delivery information.",
+    category: "SYLHET ONLINE SHOPPING",
+    image: "/products/womenzone/cuff-bracelets.png",
+    publishedAt: "2026-12-04",
+    readingTime: "3 min read",
+    sections: [
+      {
+        heading: "Read the product page like a checklist",
+        paragraphs: [
+          "Start with the product name, description, price and photographs. For clothing, look for fabric composition, garment measurements, included pieces and care instructions. For jewellery, check the finish, size or length where relevant, fastening details and any care guidance.",
+          "If a detail matters to your decision but is not shown, contact the seller before ordering. Do not rely on assumptions based on a single styled photograph."
+        ]
+      },
+      {
+        heading: "Check the final cost and store policies",
+        paragraphs: [
+          "Review the delivery charge and the payment options shown at checkout. Read the store's exchange, return and cancellation terms before you place the order, especially for size-sensitive clothing or delicate accessories. Policies can differ between sellers, so do not assume one store follows another store's rules.",
+          "Keep the order confirmation and any messages that record the selected product, colour or size."
+        ]
+      },
+      {
+        heading: "Enter a complete Sylhet delivery address",
+        paragraphs: [
+          "A clear address helps the delivery process. Include your district, area or neighbourhood, road, house or building number and a nearby landmark where useful. Double-check the phone number and make sure it is active so the courier can contact you if clarification is needed.",
+          "If you live outside the main city area, make the locality and any relevant directions especially clear. Check the seller's stated delivery coverage rather than assuming every location is served."
+        ]
+      },
+      {
+        heading: "Check the parcel when it arrives",
+        paragraphs: [
+          "Follow the seller's instructions for receiving and checking an order. Compare the delivered items with your confirmation and contact the seller promptly if something is missing, incorrect or damaged. Keep the packaging and order details until you are satisfied that everything is in order.",
+          "A reliable online shopping experience starts with clear product information and continues with careful communication from order to delivery."
+        ],
+        tips: [
+          "Check measurements, fabric or jewellery details before paying.",
+          "Review the actual delivery charge and store policies.",
+          "Write a full Sylhet address and reachable phone number.",
+          "Keep the order confirmation until the parcel is checked."
+        ]
+      }
+    ]
+  },
+  {
     slug: "how-to-style-kurtis",
     title: "How to Style Kurtis for Everyday and Festive Looks",
     excerpt: "A practical guide to pairing kurtis with the right bottoms, layers and accessories for different occasions.",
