@@ -7,7 +7,7 @@ import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 
 export const metadata: Metadata = {
-  title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
+  title: "Shop Women's Fashion & Jewellery in Bangladesh",
   description:
     "Shop women's clothing, jewellery, accessories, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections from Styled By Womenzone.",
   alternates: { canonical: "/" },
