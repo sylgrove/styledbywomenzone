@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { blogArticles } from "@/data/blog";
 import { createClient } from "@/utils/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 const siteUrl = "https://www.styledbywomenzone.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
