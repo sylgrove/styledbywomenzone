@@ -460,7 +460,7 @@ export default async function Home() {
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">EXPLORE</h3>
-            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/faq" className="block hover:text-[#a47777]">Shopping FAQs</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
+            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="/about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/faq" className="block hover:text-[#a47777]">Shopping FAQs</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">OUR BRANDS</h3>
