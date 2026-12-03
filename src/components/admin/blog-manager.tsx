@@ -175,7 +175,10 @@ export default function BlogManager({ initialPosts }: { initialPosts: BlogPost[]
     setMessage("");
     try {
       const url = await uploadImage(file, editor.slug || slugify(editor.title) || "draft");
-      updateBlock(index, { src: url } as Partial<BlogContentBlock>);
+      updateBlock(index, {
+        src: url,
+        alt: file.name.replace(/\\.[^.]+$/, "").replace(/[-_]+/g, " "),
+      });
       setMessage("Article image uploaded.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Image upload failed.");
