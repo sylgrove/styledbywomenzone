@@ -76,7 +76,7 @@ export default async function AdminDashboard() {
       console.error("Admin preview products error:", productsError.message);
       throw new Error("Unable to load products.");
     }
-    products = (productRows ?? []) as AdminOrder[];
+    products = (productRows ?? []) as AdminProduct[];
   }
 
   const { data: blogRows, error: blogError } = await authClient
