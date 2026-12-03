@@ -34,14 +34,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const imageUrl = new URL(product.image, siteUrl).toString();
 
   return {
-    title: product.name,
-    description,
+    title: product.name + " | " + brandNames[product.brand],
+    description: description.length >= 110 ? description : `Shop ${product.name} from ${brandNames[product.brand]} at Styled By Womenzone in Bangladesh. ${description}`.slice(0, 160),
     alternates: { canonical: productUrl },
     openGraph: {
       type: "website",
       url: productUrl,
       title: product.name + " | " + brandNames[product.brand],
-      description,
+      description: description.length >= 110 ? description : `Shop ${product.name} from ${brandNames[product.brand]} at Styled By Womenzone in Bangladesh. ${description}`.slice(0, 160),
       images: [{ url: imageUrl, alt: product.name }],
     },
     twitter: {
