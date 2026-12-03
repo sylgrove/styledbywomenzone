@@ -13,12 +13,8 @@ export const metadata: Metadata = {
   description:
     "Shop women's clothing, jewellery, accessories, beauty favourites and handcrafted finds in Bangladesh. Explore Jahan's Thread, WomenZone, Pretty Finds and Shyamol.",
   applicationName: "Styled By Womenzone",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
-    url: siteUrl,
     siteName: "Styled By Womenzone",
     title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
     description:
