@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site-header";
 import { mapProductRow, type ProductRow } from "@/data/products";
 import { blogArticles } from "@/data/blog";
 import { createClient } from "@/utils/supabase/server";
+import { createAdminClient } from "@/utils/supabase/admin";
 
 export const metadata: Metadata = {
   title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
@@ -116,18 +117,28 @@ export default async function Home() {
     ? badgeFeaturedProducts
     : legacyFeaturedProducts).slice(0, 4);
 
-  // Count only delivered orders so the best-seller label reflects completed sales.
-  const { data: salesRows, error: salesError } = await supabase
-    .from("order_items")
-    .select("product_id, quantity, orders!inner(status)")
-    .eq("orders.status", "delivered");
+  // Order tables have no public read policy by design. Read only the fields
+  // needed for the sales ranking using a server-only Supabase admin client.
+  const adminSupabase = createAdminClient();
+  let salesRows: { product_id: string | null; quantity: number | string }[] = [];
 
-  if (salesError) {
-    console.error("Homepage best sellers could not be loaded:", salesError.message);
+  if (adminSupabase) {
+    const { data: deliveredSales, error: salesError } = await adminSupabase
+      .from("order_items")
+      .select("product_id, quantity, orders!inner(status)")
+      .eq("orders.status", "delivered");
+
+    if (salesError) {
+      console.error("Homepage best sellers could not be loaded:", salesError.message);
+    } else {
+      salesRows = (deliveredSales ?? []) as typeof salesRows;
+    }
+  } else {
+    console.error("Homepage best sellers are unavailable: server admin client is not configured.");
   }
 
   const salesByProduct = new Map<string, number>();
-  for (const item of salesRows ?? []) {
+  for (const item of salesRows) {
     if (typeof item.product_id !== "string") continue;
     const quantity = Number(item.quantity);
     if (!Number.isFinite(quantity) || quantity <= 0) continue;
@@ -167,7 +178,7 @@ export default async function Home() {
               Fashion, jewellery & <span className="block italic text-[#a47777]">beautiful finds.</span>
             </h1>
             <p className="mt-7 max-w-md text-sm leading-8 text-[#786e68]">
-              Shop women's clothing, jewellery, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections and discover pieces that feel wonderfully you.
+              Shop women&apos;s clothing, jewellery, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections and discover pieces that feel wonderfully you.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link href="#brands" className="bg-[#493638] px-7 py-4 text-[10px] tracking-[2px] text-white transition hover:bg-[#76575a]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import Image from "next/image";
 
@@ -170,6 +171,7 @@ const districts: Record<string, string[]> = {
 };
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const [cart, setCart] = useState<CartItem[]>([]);
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -337,7 +339,7 @@ export default function CheckoutPage() {
         JSON.stringify(order),
       );
 
-      window.location.href = "/order-confirmation";
+      router.push("/order-confirmation");
     } catch (error) {
       console.error("Checkout submission failed:", error);
       setSubmitError(

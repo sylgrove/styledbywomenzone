@@ -103,7 +103,7 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
 
           <div className="relative min-h-[340px] sm:min-h-[480px] md:min-h-[620px]">
             {heroProduct ? (
-              <Image src={heroProduct.image} alt={heroProduct.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+              <ProductImage key={`${heroProduct.id}-${heroProduct.image}`} product={heroProduct} fallbackLogo={config.logo} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             ) : (
               <div className="flex min-h-[340px] h-full items-center justify-center bg-[#e9e0d3] p-10 sm:min-h-[480px]">
                 <Image src={config.logo} alt={config.name} width={300} height={180} className="h-auto max-h-48 w-auto object-contain" />
@@ -187,11 +187,50 @@ export default function BrandStorefront({ config }: { config: BrandConfig }) {
   );
 }
 
+
+const localProductImageFallbacks: Record<string, string> = {
+  "maroon false nails": "/products/pretty-finds/maroon-false-nails.png",
+  "floral false nails": "/products/pretty-finds/floral-false-nails.png",
+};
+
+function ProductImage({
+  product,
+  fallbackLogo,
+  fill,
+  sizes,
+  priority = false,
+  className,
+}: {
+  product: Product;
+  fallbackLogo: string;
+  fill: boolean;
+  sizes: string;
+  priority?: boolean;
+  className: string;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const localFallback = localProductImageFallbacks[product.name.trim().toLowerCase()];
+  const imageSrc = imageFailed ? (localFallback ?? fallbackLogo) : product.image;
+  const usingLogoFallback = imageFailed && !localFallback;
+
+  return (
+    <Image
+      src={imageSrc}
+      alt={product.name}
+      fill={fill}
+      sizes={sizes}
+      priority={priority}
+      onError={() => setImageFailed(true)}
+      className={`${className} ${usingLogoFallback ? "bg-white/90 object-contain p-12" : ""}`}
+    />
+  );
+}
+
 function ProductCard({ product, config }: { product: Product; config: BrandConfig }) {
   return (
     <article className="group min-w-0">
       <Link href={`/product/${product.id}`} className="relative block aspect-[4/5] overflow-hidden bg-[#eee7e2]">
-        <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+        <ProductImage key={`${product.id}-${product.image}`} product={product} fallbackLogo={config.logo} fill sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
         {product.badge && <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54] sm:left-3 sm:top-3 sm:px-3">{product.badge}</span>}
         {!product.available && <span className="absolute bottom-2 left-2 bg-black/75 px-3 py-2 text-[8px] tracking-[1.5px] text-white">OUT OF STOCK</span>}
       </Link>
