@@ -138,7 +138,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           <h1 className="mt-5 font-serif text-4xl leading-tight text-[#3f302e] sm:text-6xl">{article.title}</h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#82766e]">{article.excerpt}</p>
           <p className="mt-5 text-xs text-[#9a8b82]">
-            By Styled By Womenzone <span className="mx-2">·</span>
+            <Link href="/about" className="underline underline-offset-4">By Styled By Womenzone</Link> <span className="mx-2">·</span>
             {new Date(article.published_at || article.created_at).toLocaleDateString("en-BD", { day: "numeric", month: "long", year: "numeric" })}
           </p>
         </header>
