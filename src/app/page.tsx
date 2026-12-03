@@ -87,10 +87,10 @@ const frequentlyAskedQuestions = [
 ];
 
 const homepageJournalArticles = [
-  blogArticles.find((article) => article.slug === "eid-outfit-ideas-bangladesh"),
-  blogArticles.find((article) => article.slug === "sylhet-wedding-guest-outfit-guide"),
-  blogArticles.find((article) => article.slug === "choose-three-piece-online-bangladesh"),
-].filter((article) => article !== undefined);
+  "eid-outfit-ideas-bangladesh",
+  "sylhet-wedding-guest-outfit-guide",
+  "choose-three-piece-online-bangladesh",
+].flatMap((slug) => blogArticles.filter((article) => article.slug === slug));
 
 export default async function Home() {
   const supabase = await createClient();
