@@ -91,7 +91,7 @@ export async function PATCH(request: Request, context: Context) {
 
     const publishedAt = isPublished
       ? (existing.published_at ?? new Date().toISOString())
-      : null;
+      : existing.published_at;
 
     const { data, error } = await admin.supabase
       .from("blog_posts")
