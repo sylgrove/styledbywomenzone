@@ -66,13 +66,49 @@ export default async function Home() {
   }
 
   const liveProducts = (data ?? []).map((row) => mapProductRow(row as ProductRow));
-  const curatedProducts = featuredProductIds
+  const badgeFeaturedProducts = liveProducts.filter(
+    (product) => product.badge?.trim().toLowerCase() === "featured",
+  );
+  const legacyFeaturedProducts = featuredProductIds
     .map((id) => liveProducts.find((product) => product.id === id))
     .filter((product): product is (typeof liveProducts)[number] => Boolean(product));
-  const featuredProducts = curatedProducts.length > 0
-    ? curatedProducts
-    : liveProducts.filter((product) => product.badge?.toLowerCase() === "featured").slice(0, 4);
-  const newArrivals = liveProducts.slice(0, 4);
+  const featuredProducts = (badgeFeaturedProducts.length > 0
+    ? badgeFeaturedProducts
+    : legacyFeaturedProducts).slice(0, 4);
+
+  // Count only delivered orders so the best-seller label reflects completed sales.
+  const { data: salesRows, error: salesError } = await supabase
+    .from("order_items")
+    .select("product_id, quantity, orders!inner(status)")
+    .eq("orders.status", "delivered");
+
+  if (salesError) {
+    console.error("Homepage best sellers could not be loaded:", salesError.message);
+  }
+
+  const salesByProduct = new Map<string, number>();
+  for (const item of salesRows ?? []) {
+    if (typeof item.product_id !== "string") continue;
+    const quantity = Number(item.quantity);
+    if (!Number.isFinite(quantity) || quantity <= 0) continue;
+    salesByProduct.set(
+      item.product_id,
+      (salesByProduct.get(item.product_id) ?? 0) + quantity,
+    );
+  }
+
+  const bestSellingProducts = [...liveProducts]
+    .filter((product) => (salesByProduct.get(product.id) ?? 0) > 0)
+    .sort(
+      (a, b) =>
+        (salesByProduct.get(b.id) ?? 0) - (salesByProduct.get(a.id) ?? 0),
+    )
+    .slice(0, 4);
+
+  const featuredIds = new Set(featuredProducts.map((product) => product.id));
+  const newArrivals = liveProducts
+    .filter((product) => !featuredIds.has(product.id))
+    .slice(0, 4);
 
   return (
     <main className="min-h-screen bg-[#fffdfa] text-[#292321]">
@@ -88,14 +124,14 @@ export default async function Home() {
               STYLE · BEAUTY · EXPRESSION
             </p>
             <h1 className="max-w-xl font-serif text-5xl leading-[1.12] text-[#392d2b] sm:text-6xl lg:text-7xl">
-              A world of <span className="block italic text-[#a47777]">beautiful</span> possibilities.
+              Fashion, jewellery & <span className="block italic text-[#a47777]">beautiful finds.</span>
             </h1>
             <p className="mt-7 max-w-md text-sm leading-8 text-[#786e68]">
-              Discover a thoughtfully curated world of fashion, jewellery, beauty and handcrafted treasures. Find something that feels wonderfully you.
+              Shop women's clothing, jewellery, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections and discover pieces that feel wonderfully you.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-5">
               <Link href="#brands" className="bg-[#493638] px-7 py-4 text-[10px] tracking-[2px] text-white transition hover:bg-[#76575a]">
-                DISCOVER OUR BRANDS
+                EXPLORE THE COLLECTIONS
               </Link>
               <Link href="#about" className="border-b border-[#a98a80] pb-2 text-xs text-[#6d5a54] hover:text-[#a47777]">Get to know us</Link>
             </div>
@@ -135,31 +171,6 @@ export default async function Home() {
                   <p className="mt-3 text-xs leading-6 text-[#877b74]">{brand.description}</p>
                   <span className="mt-5 inline-block border-b border-[#b69b8f] pb-1 text-[9px] tracking-[2px] text-[#765d55] transition group-hover:text-[#b07879]">EXPLORE BRAND →</span>
                 </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[10px] tracking-[4px] text-[#a17b72]">THE EDIT</p>
-              <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">A few lovely finds.</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-7 text-[#82766e]">Explore selected pieces from across our collections. Each product has its own detailed page.</p>
-          </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
-            {featuredProducts.map((product) => (
-              <Link href={`/product/${product.id}`} key={product.id} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
-                  <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                </div>
-                <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
-                <h3 className="mt-2 font-serif text-base leading-snug text-[#403331] sm:text-lg">{product.name}</h3>
-                <p className="mt-2 text-sm font-semibold text-[#493638]">৳{product.price.toLocaleString("en-BD")}</p>
-                <span className="mt-3 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">VIEW DETAILS</span>
               </Link>
             ))}
           </div>
@@ -218,6 +229,34 @@ export default async function Home() {
         </section>
       )}
 
+      {bestSellingProducts.length > 0 && (
+        <section id="best-sellers" className="px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[10px] tracking-[4px] text-[#a17b72]">LOVED BY OUR CUSTOMERS</p>
+                <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">Best sellers</h2>
+                <p className="mt-3 text-sm leading-7 text-[#82766e]">Products with completed deliveries, ranked by units sold.</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+              {bestSellingProducts.map((product) => (
+                <Link href={`/product/${product.id}`} key={product.id} className="group min-w-0">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
+                    <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54]">BEST SELLER</span>
+                  </div>
+                  <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
+                  <h3 className="mt-2 font-serif text-base leading-snug text-[#403331] sm:text-lg">{product.name}</h3>
+                  <p className="mt-2 text-sm font-semibold text-[#493638]">৳{product.price.toLocaleString("en-BD")}</p>
+                  <span className="mt-3 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">VIEW DETAILS</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {newArrivals.length > 0 && (
         <section id="new-arrivals" className="bg-[#faf6f1] px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-7xl">
@@ -244,6 +283,37 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <section id="style-journal" className="bg-[#faf6f1] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[10px] tracking-[4px] text-[#a17b72]">IDEAS, INSPIRATION & CARE</p>
+              <h2 className="mt-4 font-serif text-4xl text-[#3f302e] sm:text-5xl">The Style Journal</h2>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-[#82766e]">Practical styling ideas, jewellery guides and thoughtful ways to care for the pieces you love.</p>
+            </div>
+            <Link href="/blog" className="text-xs text-[#765d55] underline underline-offset-4">Visit the journal</Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[
+              { title: "How to Style Kurtis for Everyday and Festive Looks", category: "CLOTHING & STYLE", image: "/products/jahans-thread/black-three-piece.png", href: "/blog/how-to-style-kurtis" },
+              { title: "A Simple Guide to Caring for Artificial Jewellery", category: "JEWELLERY CARE", image: "/products/womenzone/cuff-bracelets.png", href: "/blog/how-to-care-for-artificial-jewellery" },
+              { title: "Choosing Jewellery to Complement Your Outfit", category: "STYLING GUIDE", image: "/products/womenzone/green-stone-ring.png", href: "/blog/choosing-jewellery-for-your-outfit" },
+            ].map((article) => (
+              <Link href={article.href} key={article.href} className="group bg-white">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#eee7e2]">
+                  <Image src={article.image} alt={article.title} fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                </div>
+                <div className="p-5 sm:p-6">
+                  <p className="text-[9px] tracking-[2px] text-[#9b7770]">{article.category}</p>
+                  <h3 className="mt-3 font-serif text-xl leading-snug text-[#403331]">{article.title}</h3>
+                  <span className="mt-5 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">READ ARTICLE</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section id="about" className="px-6 py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-20">
