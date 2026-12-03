@@ -118,7 +118,7 @@ export default function ProductDetailsClient({ product, relatedProducts }: Produ
           >
             <Image
               src={currentProduct.image}
-              alt={currentProduct.name}
+              alt={`${currentProduct.name} – ${currentProduct.category} from ${brandNames[currentProduct.brand]}`}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -345,7 +345,7 @@ export default function ProductDetailsClient({ product, relatedProducts }: Produ
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#eee7e2]">
                     <Image
                       src={item.image}
-                      alt={item.name}
+                      alt={`${item.name} – ${item.category} from ${brandNames[item.brand]}`}
                       fill
                       sizes="25vw"
                       className="object-cover transition duration-500 group-hover:scale-105"
