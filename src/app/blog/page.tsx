@@ -5,9 +5,9 @@ import SiteHeader from "@/components/site-header";
 import { blogArticles } from "@/data/blog";
 
 export const metadata: Metadata = {
-  title: "Style Journal | Fashion, Jewellery & Beauty Guides",
+  title: "Bangladesh & Sylhet Style Journal | Fashion and Jewellery Guides",
   description:
-    "Read practical clothing and jewellery styling ideas, accessory inspiration and care guides from Styled By Womenzone.",
+    "Read fashion and jewellery styling ideas, Eid outfit guides, online shopping tips and local style stories for Bangladesh and Sylhet from Styled By Womenzone.",
   alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
@@ -24,7 +24,7 @@ export default function BlogPage() {
       <section className="bg-[#f8f1ec] px-5 py-16 text-center sm:py-24">
         <p className="text-[10px] tracking-[4px] text-[#a17b72]">THE WOMENZONE JOURNAL</p>
         <h1 className="mx-auto mt-5 max-w-3xl font-serif text-4xl leading-tight text-[#3f302e] sm:text-6xl">A little inspiration for your everyday style.</h1>
-        <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#82766e]">Explore practical styling ideas, jewellery care tips and thoughtful guides from Styled By Womenzone.</p>
+        <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#82766e]">Explore clothing and jewellery ideas, Eid outfit inspiration, online shopping checklists and local style guides for Bangladesh and Sylhet.</p>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <div className="mb-10 flex items-end justify-between gap-5">
