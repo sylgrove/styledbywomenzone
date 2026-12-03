@@ -22,6 +22,13 @@ const siteStructuredData = {
         "@type": "Country",
         name: "Bangladesh",
       },
+      knowsAbout: [
+        "Women’s clothing and three-piece outfits",
+        "Fashion jewellery and accessories",
+        "Beauty products and everyday essentials",
+        "Handcrafted and designer products",
+        "Online shopping in Bangladesh",
+      ],
     },
     {
       "@type": "WebSite",
