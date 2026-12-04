@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ShyamolStorefront from "@/components/shyamol-storefront";
+import { getPublishedProductsByBrand } from "@/data/server-products";
 
 export const metadata: Metadata = {
   title: "Handcrafted & Designer Finds | Shyamol",
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ShyamolPage() {
-  return <ShyamolStorefront />;
+export const dynamic = "force-dynamic";
+
+export default async function ShyamolPage() {
+  const initialProducts = await getPublishedProductsByBrand("shyamol");
+  return <ShyamolStorefront initialProducts={initialProducts} />;
 }

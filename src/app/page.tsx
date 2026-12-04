@@ -7,7 +7,7 @@ import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 
 export const metadata: Metadata = {
-  title: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
+  title: "Shop Women's Fashion & Jewellery in Bangladesh",
   description:
     "Shop women's clothing, jewellery, accessories, beauty favourites and handcrafted finds in Bangladesh. Explore four distinctive collections from Styled By Womenzone.",
   alternates: { canonical: "/" },
@@ -61,6 +61,13 @@ const brands = [
   },
 ];
 
+const productBrandNames = {
+  "jahans-thread": "Jahan's Thread",
+  womenzone: "WomenZone",
+  "pretty-finds": "Pretty Finds",
+  shyamol: "Shyamol",
+} as const;
+
 const featuredProductIds = [
   "jahans-black-three-piece",
   "womenzone-cuff-bracelets",
@@ -83,6 +90,26 @@ const frequentlyAskedQuestions = [
     question: "Which payment method is currently available?",
     answer:
       "Cash on Delivery is currently the payment method supported at checkout.",
+  },
+  {
+    question: "How much is delivery in Bangladesh?",
+    answer:
+      "Checkout currently shows ৳80 for delivery inside Dhaka and ৳130 for delivery outside Dhaka. The applicable charge is shown in your order total before you submit the order.",
+  },
+  {
+    question: "Can I select a product shade or size?",
+    answer:
+      "Some products include selectable options such as makeup shades or bangle sizes. When options are shown on a product page, choose one before adding the item to your bag.",
+  },
+  {
+    question: "Can I order from outside Dhaka?",
+    answer:
+      "Yes. The checkout includes an outside-Dhaka delivery option. Enter your full delivery address and a reachable phone number, then review the delivery charge before submitting your order.",
+  },
+  {
+    question: "Where can I find styling and shopping advice?",
+    answer:
+      "Visit the Style Journal for practical clothing, jewellery, care and online-shopping guides for Bangladesh and Sylhet.",
   },
 ];
 
@@ -201,7 +228,7 @@ export default async function Home() {
               <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-[#f2eae4] shadow-[0_18px_50px_rgba(69,48,42,0.10)]">
                 <Image
                   src={liveProducts[0].image}
-                  alt={liveProducts[0].name}
+                  alt={`${liveProducts[0].name} – ${liveProducts[0].category} from ${productBrandNames[liveProducts[0].brand]}`}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 42vw"
@@ -267,7 +294,7 @@ export default async function Home() {
               {featuredProducts.map((product) => (
                 <Link href={`/product/${product.id}`} key={product.id} className="group min-w-0">
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#f3eeea]">
-                    <Image src={product.image} alt={product.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    <Image src={product.image} alt={`${product.name} – ${product.category} from ${productBrandNames[product.brand]}`} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-2 top-2 bg-white/95 px-2 py-2 text-[8px] tracking-wide text-[#725a54]">FEATURED</span>
                   </div>
                   <p className="mt-4 text-[8px] tracking-[1.5px] text-[#9b7770]">{product.brand.replaceAll("-", " ").toUpperCase()}</p>
@@ -433,7 +460,7 @@ export default async function Home() {
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">EXPLORE</h3>
-            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="#about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
+            <div className="space-y-3 text-xs text-[#81746d]"><Link href="#brands" className="block hover:text-[#a47777]">Our Brands</Link><Link href="/about" className="block hover:text-[#a47777]">Our Story</Link><Link href="/blog" className="block hover:text-[#a47777]">Style Journal</Link><Link href="/faq" className="block hover:text-[#a47777]">Shopping FAQs</Link><Link href="/cart" className="block hover:text-[#a47777]">Shopping Bag</Link></div>
           </div>
           <div>
             <h3 className="mb-5 text-[10px] tracking-[2px] text-[#493638]">OUR BRANDS</h3>

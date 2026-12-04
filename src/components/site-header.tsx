@@ -11,6 +11,7 @@ const links = [
   { href: "/pretty-finds", label: "Pretty Finds" },
   { href: "/shyamol", label: "Shyamol" },
   { href: "/blog", label: "Journal" },
+  { href: "/faq", label: "FAQs" },
 ];
 
 export default function SiteHeader() {

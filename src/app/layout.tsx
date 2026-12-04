@@ -7,10 +7,46 @@ const siteUrl = "https://www.styledbywomenzone.com";
 const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
 const hasValidGoogleAnalyticsId = /^G-[A-Z0-9]+$/i.test(googleAnalyticsId);
 
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": siteUrl + "/#organization",
+      name: "Styled By Womenzone",
+      url: siteUrl,
+      logo: siteUrl + "/logos/styledbywomenzone.png",
+      description:
+        "A Bangladesh-based online store for women's clothing, jewellery, accessories, beauty finds and handcrafted collections.",
+      areaServed: {
+        "@type": "Country",
+        name: "Bangladesh",
+      },
+      knowsAbout: [
+        "Women’s clothing and three-piece outfits",
+        "Fashion jewellery and accessories",
+        "Beauty products and everyday essentials",
+        "Handcrafted and designer products",
+        "Online shopping in Bangladesh",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      url: siteUrl,
+      name: "Styled By Womenzone",
+      publisher: {
+        "@id": siteUrl + "/#organization",
+      },
+      inLanguage: "en-BD",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Shop Women's Fashion & Jewellery in Bangladesh | Styled By Womenzone",
+    default: "Shop Women's Fashion & Jewellery in Bangladesh",
     template: "%s | Styled By Womenzone",
   },
   description:
@@ -37,6 +73,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en">
       <body className="min-h-screen antialiased">
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {hasValidGoogleAnalyticsId ? (
           <>
             <Script

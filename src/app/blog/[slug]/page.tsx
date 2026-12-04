@@ -71,7 +71,6 @@ function ArticleBlock({ block }: { block: BlogContentBlock }) {
         alt={block.alt}
         width={1200}
         height={800}
-        unoptimized
         className="h-auto w-full object-contain"
       />
       {block.caption && (
@@ -103,6 +102,39 @@ export default async function BlogArticlePage({ params }: PageProps) {
     ? "Explore clothing and everyday styles from Jahan's Thread."
     : "Explore jewellery and finishing touches from WomenZone.";
 
+  const relatedClothingSlugs = [
+    "how-to-style-kurtis",
+    "eid-outfit-ideas-bangladesh",
+    "choose-three-piece-online-bangladesh",
+    "everyday-modest-wardrobe-bangladesh",
+    "sylhet-wedding-guest-outfit-guide",
+    "eid-shopping-checklist-sylhet",
+    "online-fashion-shopping-sylhet",
+  ];
+  const relatedJewellerySlugs = [
+    "how-to-care-for-artificial-jewellery",
+    "choosing-jewellery-for-your-outfit",
+    "monsoon-clothing-jewellery-care-bangladesh",
+  ];
+  const relatedSlugs = (clothingGuideSlugs.has(article.slug)
+    ? relatedClothingSlugs
+    : relatedJewellerySlugs
+  ).filter((slug) => slug !== article.slug);
+
+  const supabase = await createClient();
+  const { data: relatedRows, error: relatedError } = await supabase
+    .from("blog_posts")
+    .select("slug,title,excerpt")
+    .in("slug", relatedSlugs)
+    .eq("is_published", true)
+    .order("published_at", { ascending: false })
+    .limit(3);
+
+  if (relatedError) {
+    console.error("Related journal articles could not be loaded:", relatedError.message);
+  }
+  const relatedArticles = relatedRows ?? [];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -121,14 +153,16 @@ export default async function BlogArticlePage({ params }: PageProps) {
       name: "Styled By Womenzone",
       url: "https://www.styledbywomenzone.com",
     },
-    mainEntityOfPage: articleUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    inLanguage: "en-BD",
+    articleSection: article.category,
   };
 
   return (
     <main className="min-h-screen bg-[#fffdfa] text-[#292321]">
       <SiteHeader />
       <article className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-        <Link href="/blog" className="text-xs text-[#765d55] underline underline-offset-4">← Back to Style Journal</Link>
+        <nav aria-label="Breadcrumb" className="text-xs text-[#765d55]"><Link href="/" className="underline underline-offset-4">Home</Link><span className="mx-2">/</span><Link href="/blog" className="underline underline-offset-4">Style Journal</Link><span className="mx-2">/</span><span aria-current="page" className="text-[#9b858e]">{article.title}</span></nav>
         <header className="mt-9">
           <p className="text-[10px] tracking-[3px] text-[#9b7770]">
             {article.category} <span className="mx-2 text-[#c7b5a7]">·</span> {article.reading_minutes} min read
@@ -136,7 +170,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           <h1 className="mt-5 font-serif text-4xl leading-tight text-[#3f302e] sm:text-6xl">{article.title}</h1>
           <p className="mt-6 max-w-3xl text-base leading-8 text-[#82766e]">{article.excerpt}</p>
           <p className="mt-5 text-xs text-[#9a8b82]">
-            By Styled By Womenzone <span className="mx-2">·</span>
+            <Link href="/about" className="underline underline-offset-4">By Styled By Womenzone</Link> <span className="mx-2">·</span>
             {new Date(article.published_at || article.created_at).toLocaleDateString("en-BD", { day: "numeric", month: "long", year: "numeric" })}
           </p>
         </header>
@@ -147,8 +181,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             alt={article.title}
             fill
             priority
-            unoptimized
-            sizes="(max-width: 896px) 100vw, 896px"
+                sizes="(max-width: 896px) 100vw, 896px"
             className="object-cover"
           />
         </div>
@@ -172,6 +205,23 @@ export default async function BlogArticlePage({ params }: PageProps) {
           <Link href="/blog" className="text-xs tracking-wide text-[#765d55] underline underline-offset-4">MORE FROM THE STYLE JOURNAL</Link>
         </div>
       </article>
+      {relatedArticles.length > 0 && (
+        <section aria-labelledby="related-journal-heading" className="border-t border-[#eee5df] bg-[#faf6f1] px-5 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto max-w-4xl">
+            <p className="text-[10px] tracking-[3px] text-[#a17b72]">KEEP EXPLORING</p>
+            <h2 id="related-journal-heading" className="mt-3 font-serif text-3xl text-[#403331]">More from the Style Journal</h2>
+            <div className="mt-7 grid gap-4 sm:grid-cols-3">
+              {relatedArticles.map((related) => (
+                <Link key={related.slug} href={`/blog/${related.slug}`} className="border border-[#e9dfd8] bg-white p-5 transition hover:border-[#c9aaa0]">
+                  <p className="text-sm font-medium leading-6 text-[#493638]">{related.title}</p>
+                  <p className="mt-3 text-xs leading-6 text-[#82766e]">{related.excerpt}</p>
+                  <span className="mt-4 inline-block text-[9px] tracking-[1.5px] text-[#866c63] underline underline-offset-4">READ ARTICLE</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     </main>
   );
