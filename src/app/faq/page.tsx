@@ -3,7 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Shopping FAQs | Styled By Womenzone Bangladesh",
+  title: "Shopping FAQs",
   description: "Find clear answers about shopping at Styled By Womenzone, our four collections, ordering, Cash on Delivery, and delivery charges in Bangladesh.",
   alternates: { canonical: "/faq" },
   openGraph: {
